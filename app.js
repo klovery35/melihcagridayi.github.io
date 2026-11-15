@@ -302,7 +302,7 @@ function renderSchool() {
 
   const intro = el("div", { className: "school-intro" }, [
     el("span", { className: "school-intro-label", text: "UYGULAMALI ÇALIŞMALAR" }),
-    el("p", { text: `Analog elektronik ve elektromanyetik alanlar üzerine ${projects.length} proje. Her kartın detay sayfasında çalışma prensibi ve teknik odak başlıkları yer alıyor.` })
+    el("p", { text: `Elektrik-Elektronik Mühendisliği alanında ${projects.length} proje. Her kartın detay sayfasında çalışma prensibi ve teknik odak başlıkları yer alıyor.` })
   ]);
   content.append(intro);
 
@@ -345,6 +345,21 @@ function renderSchoolDetail(slug) {
   if (p.description) card.append(el("p", { className: "detail-description", text: p.description }));
   const imageSection = schoolImageSection(p);
   if (imageSection) card.append(imageSection);
+  if (Array.isArray(p.gallery)) {
+    p.gallery.forEach(item => {
+      const src = safeWebUrl(item.url);
+      if (!src) return;
+      const section = el("section", { className: "school-image-section" });
+      section.append(el("h3", { className: "section-title", text: item.heading || "Proje Görseli" }));
+      const img = el("img", { className: "school-project-image", src, alt: item.heading || "Proje görseli" });
+      img.loading = "lazy";
+      const figure = el("figure", { className: "school-image-figure" }, [el("a", { className: "school-image-link", href: src, target: "_blank", rel: "noopener noreferrer" }, [img])]);
+      figure.append(el("figcaption", { text: item.caption || "Tam boyutta görmek için tıkla." }));
+      section.append(figure);
+      img.addEventListener("error", () => section.remove(), { once: true });
+      card.append(section);
+    });
+  }
   if (Array.isArray(p.sections)) {
     const sectionGrid = el("div", { className: "school-detail-sections" });
     p.sections.forEach(section => {
@@ -360,6 +375,20 @@ function renderSchoolDetail(slug) {
     const topics = el("div", { className: "school-topics" });
     p.topics.forEach(topic => topics.append(el("span", { text: topic })));
     card.append(topics);
+  }
+  if (Array.isArray(p.downloads) && p.downloads.length) {
+    const section = el("section", { className: "school-download-section" });
+    section.append(el("h3", { className: "section-title", text: "Proje Dosyalarını İndir" }));
+    const links = el("div", { className: "detail-actions" });
+    p.downloads.forEach(file => {
+      const url = safeWebUrl(file.url);
+      if (!url) return;
+      const link = el("a", { className: "button primary", href: url, text: "↓ " + (file.label || "Dosyayı İndir") });
+      link.setAttribute("download", file.filename || "");
+      links.append(link);
+    });
+    section.append(links);
+    card.append(section);
   }
   const safeProjectUrl = safeWebUrl(p.url);
   const buttons = el("div", { className: "detail-actions" });
