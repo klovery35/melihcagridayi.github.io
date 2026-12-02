@@ -419,3 +419,22 @@ h1 { color: var(--text); font-size: clamp(2.15rem, 4.6vw, 3.2rem); }
 .school-image-link { display:block; border-radius:10px; overflow:hidden; cursor:zoom-in; }
 .school-project-image { display:block; width:100%; max-height:640px; object-fit:contain; background:#10101b; }
 .school-image-figure figcaption { margin-top:9px; font-size:.83rem; line-height:1.55; color:var(--muted); text-align:center; }
+
+
+/* Added for grouped school projects, specs and links */
+.school-specs-section,.school-subprojects-section,.school-link-section { margin: 24px 0; }
+.school-specs-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.school-spec-item { padding:16px 18px; border-radius:14px; background:rgba(168,85,247,.075); border:1px solid rgba(192,132,252,.13); display:flex; flex-direction:column; gap:6px; }
+.school-spec-label { color: var(--muted); font-size:.82rem; }
+.school-spec-value { color:#f7f1ff; font-size:.98rem; }
+.school-subprojects-list { display:grid; gap:16px; }
+.school-subproject-card { display:grid; grid-template-columns:64px 1fr; gap:16px; padding:18px; border-radius:18px; border:1px solid rgba(192,132,252,.17); background:rgba(12,10,24,.72); }
+.school-subproject-order { width:64px; height:64px; border-radius:18px; display:grid; place-items:center; font-weight:800; font-size:1.05rem; color:#f5e9ff; background:linear-gradient(135deg, rgba(168,85,247,.32), rgba(56,189,248,.18)); border:1px solid rgba(192,132,252,.25); }
+.school-subproject-body h4 { margin:0 0 10px; font-size:1.08rem; }
+.school-subproject-body p { margin:0 0 14px; color:var(--muted); line-height:1.72; }
+.school-image-section.compact { margin: 14px 0 16px; }
+.section-title.small { font-size: .95rem; margin: 0 0 10px; }
+.school-detail-sections.single-column { grid-template-columns:1fr; margin-top:8px; }
+.detail-actions.tight { margin-top:16px; }
+.school-link-section .detail-actions, .school-specs-section + .school-image-section { margin-top: 12px; }
+@media (max-width: 680px) { .school-specs-grid { grid-template-columns:1fr; } .school-subproject-card { grid-template-columns:1fr; } .school-subproject-order { width:56px; height:56px; } }
