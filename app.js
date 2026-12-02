@@ -325,69 +325,36 @@ function schoolLinksSection(p) {
   return section;
 }
 
-function schoolSubprojectsSection(p) {
-  if (!Array.isArray(p.subprojects) || !p.subprojects.length) return null;
-  const wrapper = el("section", { className: "school-subprojects-section" });
-  wrapper.append(el("h3", { className: "section-title", text: "Bölüm İçeriği" }));
-  const list = el("div", { className: "school-subprojects-list" });
-  p.subprojects.forEach((item, index) => {
-    const card = el("article", { className: "school-subproject-card" });
-    card.append(el("div", { className: "school-subproject-order", text: String(index + 1).padStart(2, "0") }));
-    const body = el("div", { className: "school-subproject-body" });
-    body.append(el("h4", { text: item.title || `Ödev ${index + 1}` }));
-    if (item.short_description) body.append(el("p", { text: item.short_description }));
-    if (item.image) {
-      const imgSection = el("section", { className: "school-image-section compact" });
-      if (item.image_heading) imgSection.append(el("h5", { className: "section-title small", text: item.image_heading }));
-      const figure = el("figure", { className: "school-image-figure" });
-      const img = el("img", { className: "school-project-image", src: item.image, alt: item.title || "Ödev görseli" });
-      img.loading = "lazy";
-      figure.append(el("a", { className: "school-image-link", href: item.image, target: "_blank", rel: "noopener noreferrer" }, [img]));
-      if (item.image_caption) figure.append(el("figcaption", { text: item.image_caption }));
-      imgSection.append(figure);
-      body.append(imgSection);
-    }
-    if (Array.isArray(item.gallery) && item.gallery.length) {
-      item.gallery.forEach(g => {
-        const src = safeWebUrl(g.url);
-        if (!src) return;
-        const section = el("section", { className: "school-image-section compact" });
-        if (g.heading) section.append(el("h5", { className: "section-title small", text: g.heading }));
-        const fig = el("figure", { className: "school-image-figure" });
-        const img = el("img", { className: "school-project-image", src, alt: g.heading || item.title || "Ödev görseli" });
-        img.loading = "lazy";
-        fig.append(el("a", { className: "school-image-link", href: src, target: "_blank", rel: "noopener noreferrer" }, [img]));
-        if (g.caption) fig.append(el("figcaption", { text: g.caption }));
-        section.append(fig);
-        body.append(section);
-      });
-    }
-    if (Array.isArray(item.sections) && item.sections.length) {
-      const grid = el("div", { className: "school-detail-sections single-column" });
-      item.sections.forEach(section => {
-        grid.append(el("section", { className: "school-detail-section" }, [
-          el("h3", { text: section.heading || "Açıklama" }),
-          el("p", { text: section.text || "" })
-        ]));
-      });
-      body.append(grid);
-    }
-    if (Array.isArray(item.downloads) && item.downloads.length) {
-      const links = el("div", { className: "detail-actions tight" });
-      item.downloads.forEach(file => {
-        const url = safeWebUrl(file.url);
-        if (!url) return;
-        const link = el("a", { className: "button primary", href: url, text: "↓ " + (file.label || "Dosyayı İndir") });
-        link.setAttribute("download", file.filename || "");
-        links.append(link);
-      });
-      body.append(links);
-    }
-    card.append(body);
-    list.append(card);
+function schoolChildren(group) {
+  return Array.isArray(group.subprojects) ? group.subprojects : Array.isArray(group.assignments) ? group.assignments : null;
+}
+
+function renderSchoolGroup(group) {
+  const children = schoolChildren(group).filter(p => p.id || p.image || p.downloads?.length);
+  setHeading("school", group.title, "İncelemek istediğin projeyi seç.");
+  clearContent();
+  content.append(el("div", { className: "school-intro" }, [
+    el("span", { className: "school-intro-label", text: "GÖMÜLÜ SİSTEMLER" }),
+    el("p", { text: group.description || group.short_description || "" }),
+    el("p", { text: `${children.length} proje` })
+  ]));
+  const grid = el("div", { className: "projects-grid school-grid" });
+  children.forEach((p, i) => {
+    const card = el("article", { className: "project-card school-project-card" }, [
+      schoolVisual(p),
+      el("span", { className: "school-category", text: `Proje ${i + 1}` }),
+      el("h2", { text: p.title }),
+      el("p", { className: "project-description", text: p.short_description || "" }),
+      el("div", { className: "school-card-actions" }, [
+        el("a", { className: "button primary school-open", text: "Proje Detaylarını Aç →", href: `projeler.html#project/${slugify(p.id || p.title)}` })
+      ]),
+      reactionArea("school-" + (p.id || slugify(p.title)))
+    ]);
+    grid.append(card);
   });
-  wrapper.append(list);
-  return wrapper;
+  content.append(grid, el("div", { className: "detail-actions" }, [
+    el("a", { className: "button", text: "← Tüm Projelere Dön", href: "projeler.html" })
+  ]), reactionArea("school-" + (group.id || slugify(group.title))));
 }
 
 function renderSchool() {
@@ -417,7 +384,7 @@ function renderSchool() {
       title,
       el("p", { className: "project-description", text: p.short_description || p.description || "" })
     ]);
-    const action = el("a", { className: "button primary school-open", text: "Proje Detaylarını Aç →", href: `projeler.html#project/${slugify(p.id || p.title)}` });
+    const action = el("a", { className: "button primary school-open", text: schoolChildren(p) ? "Projeleri Görüntüle →" : "Proje Detaylarını Aç →", href: `projeler.html#project/${slugify(p.id || p.title)}` });
     card.append(el("div", { className: "school-card-actions" }, [action]));
     card.append(reactionArea("school-" + (p.id || slugify(p.title))));
     grid.append(card);
@@ -426,7 +393,10 @@ function renderSchool() {
 }
 
 function renderSchoolDetail(slug) {
-  const p = appData.school_projects?.find(item => slugify(item.id || item.title) === slug);
+  const projects = appData.school_projects || [];
+  const parent = projects.find(item => schoolChildren(item)?.some(child => slugify(child.id || child.title) === slug));
+  const p = parent ? schoolChildren(parent).find(item => slugify(item.id || item.title) === slug) : projects.find(item => slugify(item.id || item.title) === slug);
+  if (p && schoolChildren(p)) { renderSchoolGroup(p); return; }
   if (!p) {
     setHeading("school", "Proje Bulunamadı", "Aradığın mühendislik projesi bulunamadı.");
     showStatus(loadError ? "Proje verileri yüklenemedi." : isLoading ? "Proje yükleniyor…" : "Proje bulunamadı.", Boolean(loadError));
@@ -473,8 +443,6 @@ function renderSchoolDetail(slug) {
     });
     card.append(sectionGrid);
   }
-  const subprojectsSection = schoolSubprojectsSection(p);
-  if (subprojectsSection) card.append(subprojectsSection);
   if (Array.isArray(p.topics) && p.topics.length) {
     card.append(el("h3", { className: "section-title", text: "İlgili Teknik Konular" }));
     const topics = el("div", { className: "school-topics" });
@@ -490,6 +458,22 @@ function renderSchoolDetail(slug) {
       if (!url) return;
       const link = el("a", { className: "button primary", href: url, text: "↓ " + (file.label || "Dosyayı İndir") });
       link.setAttribute("download", file.filename || "");
+      link.addEventListener("click", async event => {
+        if (!file.filename) return;
+        event.preventDefault();
+        try {
+          const response = await fetch(url);
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const objectUrl = URL.createObjectURL(await response.blob());
+          const download = document.createElement("a");
+          download.href = objectUrl;
+          download.download = file.filename;
+          document.body.append(download);
+          download.click();
+          download.remove();
+          setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+        } catch (error) { location.href = url; }
+      });
       links.append(link);
     });
     section.append(links);
@@ -500,7 +484,7 @@ function renderSchoolDetail(slug) {
   const safeProjectUrl = safeWebUrl(p.url);
   const buttons = el("div", { className: "detail-actions" });
   if (safeProjectUrl) buttons.append(externalButton("Proje Dosyalarını Aç", safeProjectUrl, true));
-  buttons.append(el("a", { className: "button", text: "← Tüm Projelere Dön", href: "projeler.html" }));
+  buttons.append(el("a", { className: "button", text: parent ? `← ${parent.title}` : "← Tüm Projelere Dön", href: parent ? `projeler.html#project/${slugify(parent.id || parent.title)}` : "projeler.html" }));
   card.append(buttons);
   card.append(reactionArea("school-" + (p.id || slugify(p.title))));
   content.append(card);
