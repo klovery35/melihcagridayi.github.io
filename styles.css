@@ -438,3 +438,18 @@ h1 { color: var(--text); font-size: clamp(2.15rem, 4.6vw, 3.2rem); }
 .detail-actions.tight { margin-top:16px; }
 .school-link-section .detail-actions, .school-specs-section + .school-image-section { margin-top: 12px; }
 @media (max-width: 680px) { .school-specs-grid { grid-template-columns:1fr; } .school-subproject-card { grid-template-columns:1fr; } .school-subproject-order { width:56px; height:56px; } }
+.brand strong {font-size:1rem}
+.overview-card:first-child {background:linear-gradient(130deg,#102e38,#151429);border-color:#29605e}
+.overview-card:first-child .overview-link {color:#8cead9}
+.overview-card:first-child .overview-icon {background:#18434a}
+.cv-body {margin-bottom:20px;overflow-wrap:anywhere}
+.cv-body h2 {font-size:1.15rem;margin:1.45em 0 .45em}
+.cv-body a {color:#ccafff}
+@media print {
+ @page {margin:16mm}
+ .resume * {color:black!important;background:white!important;box-shadow:none!important;text-shadow:none!important;border:none!important}
+ .resume .sidebar,.resume header,.resume nav,.resume footer,.resume button,.resume .mobile-header {display:none!important}
+ .resume .app-shell,.resume main,.resume .cv-body {display:block;margin:0;padding:0;width:100%;max-width:none}
+ .resume h1 {font-size:26pt;-webkit-text-fill-color:black}
+ .resume .cv-body p {font-size:11pt;line-height:1.45}
+}

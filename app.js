@@ -18,7 +18,7 @@ const routeInfo = {
   projects: ["Oyunlar", "Yayınlanan ve geliştirme aşamasındaki oyun projelerim."],
   devlog: ["Geliştirme Günlüğü", "Oyunlar ve teknik çalışmalar hakkındaki ilerleme notları."],
   school: ["Projeler", "Mühendislik eğitimim ve uygulamalı çalışmalarım."],
-  home: ["Klovery Games", ""]
+  home: ["Melih Çağrı Dayı", "Elektrik-Elektronik Mühendisliği öğrencisi · Bağımsız oyun geliştirici"]
 };
 
 function el(tag, options = {}, children = []) {
@@ -41,6 +41,7 @@ function clearContent() {
 function setHeading(route, customTitle = null, customSubtitle = null) {
   const info = routeInfo[route] || routeInfo.projects;
   pageTitle.textContent = customTitle ?? info[0];
+  if (customTitle) document.title = customTitle + " | Melih Çağrı Dayı";
   const subtitle = customSubtitle ?? info[1];
   pageSubtitle.textContent = subtitle;
   pageSubtitle.hidden = !subtitle;
@@ -193,24 +194,11 @@ function renderHome() {
   setHeading("home");
   clearContent();
 
-  const aboutHeading = el("div", { className: "about-heading" }, [
-    el("div", {}, [
-      el("p", { className: "section-label", text: "HAKKIMDA" }),
-      el("h2", { text: "Melih Çağrı Dayı" })
-    ]),
-    el("span", { className: "education-chip", text: "4. sınıf öğrencisi" })
-  ]);
-
   const about = el("article", { className: "text-card home-about" }, [
-    aboutHeading,
-    el("p", { className: "about-lead", text: "İzmir Demokrasi Üniversitesi Elektrik-Elektronik Mühendisliği 4. sınıf öğrencisiyim." }),
-    el("p", { text: "Eğitimim boyunca edindiğim analitik düşünme ve problem çözme yaklaşımını, mühendislik ve yazılım alanındaki çalışmalarımda kullanmaya odaklanıyorum. Elektronik sistemlerin çalışma prensiplerini anlamak, teorik bilgileri uygulamalı çalışmalarla pekiştirmek ve teknik becerilerimi geliştirmek benim için öncelikli." }),
-    el("p", { text: "Akademik ilgi alanlarımın yanında Klovery Games adıyla Godot kullanarak bağımsız PC oyunları ve etkileşimli deneyimler geliştiriyorum. Mühendislik bakış açımı hem teknik projelerime hem de oyun geliştirme sürecine taşımayı hedefliyorum." }),
-    el("div", { className: "about-tags" }, [
-      el("span", { text: "Elektrik-Elektronik Mühendisliği" }),
-      el("span", { text: "Uygulamalı projeler" }),
-      el("span", { text: "Godot & oyun geliştirme" })
-    ])
+    el("p",{className:"section-label",text:"HAKKIMDA"}),
+    el("p",{className:"about-lead",text:"İzmir Demokrasi Üniversitesi Elektrik-Elektronik Mühendisliği 4. sınıf öğrencisiyim."}),
+    el("p",{text:"CST’de 1 GHz radar anteni tasarlıyor, Raspberry Pi Pico ile sensör devreleri kuruyorum. Klovery Games adıyla da Godot’ta bağımsız oyunlar geliştiriyorum."}),
+    el("a",{className:"button primary",href:"cv.html",text:"Özgeçmişimi görüntüle →"})
   ]);
   about.id = "hakkimda";
   content.append(about);
@@ -231,11 +219,31 @@ function renderHome() {
       link
     ]));
   };
-  addCard("🎮", "Oyunlar", "Godot ile geliştirdiğim bağımsız PC oyunlarını ve oyun detaylarını keşfet.", "Oyunları İncele ↗", "oyunlar.html");
-  addCard("📁", "Mühendislik Projeleri", "Eğitimim ve bireysel çalışmalarım kapsamında hazırladığım teknik projeler.", "Projelere Git ↗", "projeler.html");
-  addCard("📝", "Geliştirme Günlüğü", "Projelerdeki ilerlemeleri, güncellemeleri ve geliştirme notlarını takip et.", "Günlüğü Aç ↗", "devlog.html");
-  addCard("💜", "Destek Ol", "Bağımsız oyun çalışmalarımı desteklemek istersen destek sayfama göz atabilirsin.", "Destek Sayfası ↗", "https://buymeacoffee.com/KloverY", true);
-  content.append(grid);
+  addCard("⚡", "Mühendislik Projeleri", "1 GHz horn anten, gömülü sistemler ve analog devreler. Şemalar, ölçüm yöntemleri ve kaynak kodları.", "Projeleri incele →", "projeler.html");
+  addCard("🎮", "Klovery Games", "Space Scientist, Escape Your Fear ve Dino Zones için oyun sayfaları ve geliştirme bilgileri.", "Oyunları keşfet →", "oyunlar.html");
+  content.append(grid, el("div",{className:"detail-actions"},[
+    el("a",{className:"overview-link",href:"devlog.html",text:"Geliştirme günlüğü →"}),
+    el("a",{className:"overview-link",href:"https://buymeacoffee.com/KloverY",text:"Oyunları destekle ↗"})
+  ]));
+}
+
+function renderCV() {
+  setHeading("home","Melih Çağrı Dayı","Elektrik-Elektronik Mühendisliği öğrencisi · Bağımsız oyun geliştirici");
+  clearContent();
+  const card = el("article",{className:"text-card cv-body"});
+  card.append(el("a",{href:"mailto:melihcagridayi@gmail.com",text:"melihcagridayi@gmail.com"}),document.createTextNode("  ·  "),el("a",{href:"https://github.com/klovery35",text:"github.com/klovery35"}));
+  const section = (title,text,href) => {
+    card.append(el("h2",{text:title}),el("p",{text}));
+    if(href) card.append(el("a",{href,text:"Çalışmaları incele →"}));
+  };
+  section("Eğitim","İzmir Demokrasi Üniversitesi · Elektrik-Elektronik Mühendisliği · Lisans, 4. sınıf");
+  section("RF ve anten tasarımı","1 GHz radar uygulaması için çift sırtlı horn anten tasarladım. CST Studio Suite’te besleme geometrisinin giriş uyumuna etkisini frekans alanında inceledim.");
+  section("Gömülü sistemler","Raspberry Pi Pico ve MicroPython ile RGB LED kontrolü, onaltılık sayaç, ders ve mola göstergesi ve sesli uyarı veren toprak nemi takip sistemi geliştirdim.","projeler.html#project/gomulu-sistemler-odevleri");
+  section("Bağımsız oyun geliştirme","Klovery Games adıyla Godot kullanarak PC oyunları geliştiriyorum. Projelerim arasında Space Scientist ve Dino Zones yer alıyor.","oyunlar.html");
+  section("Teknik beceriler","CST Studio Suite · MicroPython · Raspberry Pi Pico · Fritzing · Godot");
+  const printBtn=el("button",{className:"button primary",text:"Yazdır / PDF olarak kaydet"});
+  printBtn.onclick=()=>window.print();
+  content.append(card,printBtn);
 }
 
 function schoolVisual(p, large = false) {
@@ -398,6 +406,7 @@ function renderSchoolDetail(slug) {
   const p = parent ? schoolChildren(parent).find(item => slugify(item.id || item.title) === slug) : projects.find(item => slugify(item.id || item.title) === slug);
   if (p && schoolChildren(p)) { renderSchoolGroup(p); return; }
   if (!p) {
+    if (isLoading) { showStatus("Proje yükleniyor…"); return; }
     setHeading("school", "Proje Bulunamadı", "Aradığın mühendislik projesi bulunamadı.");
     showStatus(loadError ? "Proje verileri yüklenemedi." : isLoading ? "Proje yükleniyor…" : "Proje bulunamadı.", Boolean(loadError));
     return;
@@ -504,9 +513,14 @@ function addGameReactions(){
 }
 function renderRoute() {
   const pathname=location.pathname.split("/").pop();
-  const page=pathname==="oyunlar.html"?"games":pathname==="projeler.html"?"school":pathname==="devlog.html"?"devlog":"home";
+  if ((!pathname || pathname==="index.html") && location.hash==="#projects") {
+    location.replace("projeler.html");
+    return;
+  }
+  const page=pathname==="cv.html"?"cv":pathname==="oyunlar.html"?"games":pathname==="projeler.html"?"school":pathname==="devlog.html"?"devlog":"home";
   document.querySelectorAll("[data-page]").forEach(a=>{const active=a.dataset.page===page;a.classList.toggle("active",active);if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
-  if(page==="games"){
+  if(page==="cv") renderCV();
+  else if(page==="games"){
     const slug=location.hash.startsWith("#project/")?location.hash.slice(9):null;
     if(slug)renderProjectDetail(slug);
     else renderProjects();
@@ -540,8 +554,11 @@ async function loadData() {
   if (["oyunlar.html", "devlog.html", "projeler.html"].includes(pathname)) renderRoute();
 }
 menuToggle.addEventListener("click",()=>{const open=mobileNav.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open));});
-window.addEventListener("hashchange",renderRoute);
+window.addEventListener("hashchange", () => {
+  renderRoute();
+  window.scrollTo({top:0,behavior:"instant"});
+});
 window.addEventListener("klovery-reactions-ready",()=>document.querySelectorAll(".reaction-widget").forEach(node=>window.KloveryReactions.mount(node)));
 window.addEventListener("klovery-auth-ready",()=>document.querySelectorAll(".reaction-widget").forEach(node=>window.KloveryReactions?.mount(node)));
 renderRoute();
-loadData();
+if (/\/(oyunlar|projeler|devlog)\.html$/.test(location.pathname)) loadData();
