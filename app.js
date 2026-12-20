@@ -41,7 +41,7 @@ function clearContent() {
 function setHeading(route, customTitle = null, customSubtitle = null) {
   const info = routeInfo[route] || routeInfo.projects;
   pageTitle.textContent = customTitle ?? info[0];
-  if (customTitle) document.title = customTitle + " | Melih Çağrı Dayı";
+  document.title = (route==="home" ? (document.body.classList.contains("resume")?"Özgeçmiş":"Portföy") : pageTitle.textContent)+" | Melih Çağrı Dayı";
   const subtitle = customSubtitle ?? info[1];
   pageSubtitle.textContent = subtitle;
   pageSubtitle.hidden = !subtitle;
@@ -98,6 +98,35 @@ function showStatus(message, isError = false) {
   content.append(el("div", { className: `status-card${isError ? " error" : ""}`, text: message }));
 }
 
+function gameInfo(game) {
+  const d=game.distribution;
+  return "Ücretsiz · v"+d.version+" · "+(d.bytes/1000000).toLocaleString("tr-TR",{maximumFractionDigits:1})+" MB";
+}
+async function countDownloads(game,holder) {
+  const d=game.distribution;
+  try {
+    const res=await fetch("https://api.github.com/repos/klovery35/melih-devhub-data/releases/tags/"+encodeURIComponent(d.tag));
+    if(!res.ok)return;
+    const asset=(await res.json()).assets.find(a=>a.name===d.asset);
+    if(Number.isInteger(asset?.download_count)) holder.append(el("small",{text:asset.download_count.toLocaleString("tr-TR")+" indirme · bu sürüm"}));
+  } catch { /* Statistics are optional. */ }
+}
+function gallery(sources,start,label) {
+  let pos=start;
+  const modal=el("dialog",{className:"gallery"});
+  const img=el("img",{}), page=el("span",{});
+  const change=n=>{
+    pos=(pos+n+sources.length)%sources.length;
+    img.src=safeWebUrl(sources[pos]);img.alt=label+" "+(pos+1);
+    page.textContent=(pos+1)+" / "+sources.length;
+  };
+  const button=(text,fn)=>{const b=el("button",{className:"button",text});b.onclick=fn;return b;};
+  modal.append(img,el("div",{className:"controls"},[button("←",()=>change(-1)),page,button("→",()=>change(1)),button("Kapat",()=>modal.close())]));
+  modal.onkeydown=e=>{if(e.key==="ArrowLeft")change(-1);if(e.key==="ArrowRight")change(1);};
+  modal.onclose=()=>modal.remove();
+  modal.onclick=e=>{if(e.target===modal)modal.close();};
+  document.body.append(modal);change(0);modal.showModal();
+}
 function renderProjects() {
   setHeading("projects");
 
@@ -118,9 +147,17 @@ function renderProjects() {
     const description = el("p", { className: "project-description", text: project.short_description || project.description || "" });
 
     const detail = el("a", { className: "button", text: "Detayları Gör", href: `oyunlar.html#project/${slugify(project.title)}` });
-    const open = externalButton(project.button || "Aç", project.url || "", true);
+    const open = project.url ? externalButton(project.button,project.url,true) : null;
     const actions = el("div", { className: "card-actions" }, [detail, open]);
-    grid.append(el("article", { className: "project-card" }, [top, description, actions]));
+    const feature=project.distribution?.mode==="free";
+    const panel=el("article",{className:"project-card"+(feature?" featured":"")},[top,description,actions]);
+    if(feature) {
+      const cover=el("img",{className:"cover",src:project.screenshots[0],alt:"Space Scientist oyun ekranı"});
+      panel.prepend(cover);
+      copy.append(el("p",{className:"badge",text:gameInfo(project)}));
+      countDownloads(project,copy);
+    }
+    grid.append(panel);
   });
   content.append(grid);
 }
@@ -128,6 +165,7 @@ function renderProjects() {
 function renderProjectDetail(slug) {
   const project = appData.projects?.find(item => slugify(item.title) === slug);
   if (!project) {
+    if(isLoading){showStatus("Oyun yükleniyor…");return;}
     setHeading("projects", "Oyun Bulunamadı", "Aradığın proje bulunamadı.");
 
     showStatus("Bu proje bulunamadı veya veri kaynağından kaldırılmış olabilir.", true);
@@ -147,6 +185,15 @@ function renderProjectDetail(slug) {
   const card = el("article", { className: "detail-card" }, [hero]);
   card.append(el("p", { className: "detail-description", text: project.description || project.short_description || "" }));
 
+  if(project.distribution?.mode==="free"){
+    const box=el("section",{className:"install"},[
+      el("strong",{text:gameInfo(project)}),
+      externalButton(project.button,project.url,true),
+      el("p",{text:"64 bit Windows için kurulum dosyasını aç, dili ve kurulum klasörünü seç. Oyun dosyaları yaklaşık 128 MB yer kaplar. Kurulum imzasız olduğu için Windows yayıncı uyarısı gösterebilir."})
+    ]);
+    countDownloads(project,box);
+    card.append(box);
+  }
   if (Array.isArray(project.screenshots) && project.screenshots.length) {
     card.append(el("h3", { className: "section-title", text: "Ekran Görüntüleri" }));
     const shots = el("div", { className: "screenshot-grid" });
@@ -155,13 +202,14 @@ function renderProjectDetail(slug) {
       if (!safeSrc) return;
       const img = el("img", { src: safeSrc, alt: `${project.title} ekran görüntüsü ${index + 1}` });
       const link = el("a", { href: safeSrc, target: "_blank", rel: "noopener noreferrer" }, [img]);
+      link.onclick=e=>{e.preventDefault();gallery(project.screenshots,index,project.title);};
       shots.append(link);
     });
     card.append(shots);
   }
 
   const actions = el("div", { className: "detail-actions" });
-  if (project.url) actions.append(externalButton(project.button || "Sayfayı Aç", project.url, true));
+  if (project.url && !project.distribution) actions.append(externalButton(project.button || "Sayfayı Aç", project.url, true));
   actions.append(el("a", { className: "button", text: "← Oyunlara Geri Dön", href: "oyunlar.html" }));
   card.append(actions);
   content.append(card);
@@ -236,14 +284,21 @@ function renderCV() {
     card.append(el("h2",{text:title}),el("p",{text}));
     if(href) card.append(el("a",{href,text:"Çalışmaları incele →"}));
   };
-  section("Eğitim","İzmir Demokrasi Üniversitesi · Elektrik-Elektronik Mühendisliği · Lisans, 4. sınıf");
+  section("Eğitim","İzmir Demokrasi Üniversitesi · Elektrik-Elektronik Mühendisliği · Lisans, 2019 – devam ediyor · 4. sınıf");
+  section("Alkın Kompresör · Ar-Ge stajı", "11 Ağustos – 5 Eylül 2025 · Elektronik kontrol sistemlerinin geliştirilmesine ve testlerine katıldım. Devre tasarımı, mikrodenetleyici programlama ve sistem entegrasyonu üzerine çalıştım.");
+  section("Eti Soda A.Ş. · Elektrik bakım ve işletme stajı", "12 Ağustos – 9 Eylül 2024 · Yüksek gerilim sistemleriyle çalışan ekipte arıza tespiti ve motor değişimi çalışmalarına katıldım. Güneş enerjisi santralleri hakkında bilgi edindim.");
+  section("Dokuz Eylül Üniversitesi · Mühendislik Fakültesi stajı", "21 Ağustos – 18 Eylül 2023 · Arduino projelerinde sensör ve motor bağlantıları kurdum, veri toplama ve işleme uygulamaları geliştirdim.");
   section("RF ve anten tasarımı","1 GHz radar uygulaması için çift sırtlı horn anten tasarladım. CST Studio Suite’te besleme geometrisinin giriş uyumuna etkisini frekans alanında inceledim.");
   section("Gömülü sistemler","Raspberry Pi Pico ve MicroPython ile RGB LED kontrolü, onaltılık sayaç, ders ve mola göstergesi ve sesli uyarı veren toprak nemi takip sistemi geliştirdim.","projeler.html#project/gomulu-sistemler-odevleri");
   section("Bağımsız oyun geliştirme","Klovery Games adıyla Godot kullanarak PC oyunları geliştiriyorum. Projelerim arasında Space Scientist ve Dino Zones yer alıyor.","oyunlar.html");
-  section("Teknik beceriler","CST Studio Suite · MicroPython · Raspberry Pi Pico · Fritzing · Godot");
+  section("Teknik beceriler","Python · MATLAB · Proteus 8 · Excel · CST Studio Suite · MicroPython · Arduino · Raspberry Pi Pico · Fritzing · Godot");
+  section("Diller ve ek bilgiler","Türkçe (ana dil) · İngilizce (B2) · B sınıfı sürücü belgesi");
+  section("Voleybol","İzmir Yıldız Voleybol’da pasör, üniversite takımında smaçör olarak oynadım. Dört kez fakülte şampiyonluğu kazandım.");
+  const pdf=el("a",{className:"button primary",href:"Melih-Cagri-Dayi-CV.pdf",text:"↓ CV’yi indir (PDF)"});
+  pdf.download="Melih-Cagri-Dayi-CV.pdf";
   const printBtn=el("button",{className:"button primary",text:"Yazdır / PDF olarak kaydet"});
   printBtn.onclick=()=>window.print();
-  content.append(card,printBtn);
+  content.append(el("div",{className:"cv-tools"},[pdf,printBtn]),card);
 }
 
 function schoolVisual(p, large = false) {
@@ -501,7 +556,7 @@ function renderSchoolDetail(slug) {
 
 function reactionArea(id) {
   const wrapper=el("div",{className:"reaction-widget"});wrapper.dataset.reactionId=id;
-  wrapper.append(el("p",{className:"reaction-label",text:"Bu çalışmayı nasıl buldun?"}),el("div",{className:"reaction-buttons"}),el("small",{className:"reaction-message",text:"Tepkiler Firebase bağlandıktan sonra etkinleşir."}));
+  wrapper.append(el("p",{className:"reaction-label",text:"Bu çalışmayı nasıl buldun?"}),el("div",{className:"reaction-buttons"}),el("small",{className:"reaction-message",text:"Tepkiler yükleniyor…"}));
   return wrapper;
 }
 function addGameReactions(){

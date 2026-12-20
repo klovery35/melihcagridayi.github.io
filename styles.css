@@ -453,3 +453,43 @@ h1 { color: var(--text); font-size: clamp(2.15rem, 4.6vw, 3.2rem); }
  .resume h1 {font-size:26pt;-webkit-text-fill-color:black}
  .resume .cv-body p {font-size:11pt;line-height:1.45}
 }
+.cv-tools,.controls,.install {display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.cv-tools button,.controls button{cursor:pointer}
+.oyunlar h1{color:#ead6ff}
+.oyunlar .projects-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.oyunlar .featured{display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:auto 1fr auto;grid-column:1/-1;gap:14px 28px;background:linear-gradient(125deg,#191733,#291546);min-height:0}
+.featured .cover{grid-row:1/4;width:100%;align-self:center;border-radius:14px;border:1px solid #765f9e}
+.featured .project-description,.featured .card-actions{margin-top:0!important}
+.badge,.install strong{color:#80f8d1}
+.install{margin:24px 0;padding:20px;background:#100b2399;border:1px solid #57437e;border-radius:16px;justify-content:space-between}
+.install p{width:100%;margin:0;line-height:1.6;color:#dad2e9}
+.gallery{padding:12px;border:1px solid #876aa8;border-radius:16px;background:#171027;color:white;max-width:98vw}
+.gallery::backdrop{background:#050312ed}
+.gallery img{display:block;max-width:91vw;max-height:78vh;object-fit:contain}
+.controls{margin:12px 0 0;justify-content:center;gap:8px}
+.projeler h1,.projeler .eyebrow,.projeler .school-category,.projeler .school-intro-label{color:#79e6db}
+.projeler .school-project-card,.projeler .school-intro{background:linear-gradient(130deg,#102738,#131328);border-color:#285564}
+.projeler .button.primary{background:#10665f;color:white;border-color:#2f9994}
+.projeler .school-detail{background:#101a2a}
+@media(max-width:1100px){
+.oyunlar .featured{display:flex;flex-direction:column}
+.oyunlar .projects-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:590px){
+.cv-body,.project-card,.detail-card{padding:16px;overflow-wrap:anywhere}
+.controls button{padding:8px 12px;min-width:0}
+.install{padding:14px}
+.page-heading h1{overflow-wrap:anywhere;line-height:1.15}
+.mobile-brand{font-size:.94rem}
+}
+@media print{
+.resume .cv-tools,.resume .cv-body a[href^="oyunlar"],.resume .cv-body a[href^="projeler"],.resume .eyebrow{display:none!important}
+.resume .content-wrap{padding:0;width:100%;margin:0}
+.resume .cv-body h2{font-size:11pt;margin:10pt 0 2pt;color:#125363!important}
+.resume .cv-body p,.resume .cv-body a{font-size:10pt;line-height:1.36;margin:0}
+.resume .page-heading{margin:0 0 8pt;border-bottom:2pt solid #125363!important;padding-bottom:8pt}
+.resume .page-subtitle{font-size:11pt}
+}
+.featured .reaction-widget{grid-column:1/-1}
+.featured .card-actions{display:flex;flex-wrap:wrap}
+.featured .card-actions .button{flex:auto;justify-content:center}
