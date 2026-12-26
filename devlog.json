@@ -1,0 +1,575 @@
+{
+  "devlog": [
+    {
+      "date": "2026-05-11",
+      "title": "Dino Zones'un Temel Altyapısı Tamamlandı",
+      "text": "Dino Zones'un temel oyun altyapısının ilk büyük geliştirme aşaması tamamlandı. Dinozor temalı stratejik kart oyununun kart sistemi, temel savaş yapısı ve oyuncuların karşılaşmalarda kullanacağı ana mekanikler oluşturuldu. Kartların oyun içerisinde kullanılabilmesi, temel değerlerinin işlenmesi ve savaş alanındaki etkileşimlerin yönetilmesi için gerekli sistemler hazırlandı. Bu aşamayla birlikte proje, temel prototip yapısından oynanabilir bir kart oyunu altyapısına doğru önemli bir adım attı. Bundan sonraki geliştirme sürecinde yeni dinozorların, kart yeteneklerinin, arayüzlerin ve oyuncu ilerleme sistemlerinin bu altyapı üzerine eklenmesi planlandı."
+    },
+    {
+      "date": "2026-05-25",
+      "title": "Yeni Dinozorlar ve Kart Yetenekleri Eklendi",
+      "text": "Dino Zones'un kart çeşitliliğini artırmak amacıyla oyuna yeni dinozorlar eklendi. Yeni kartlarla birlikte dinozorların yalnızca farklı güç değerlerine sahip olması yerine, karşılaşmaların gidişatını değiştirebilecek özel yetenekler üzerinde çalışıldı. Farklı kartların birlikte kullanılmasını teşvik edecek kombinasyonlar ve stratejik seçenekler geliştirilmeye başlandı. Böylece oyuncuların yalnızca güçlü kartları kullanması yerine kendi oyun tarzlarına uygun desteler oluşturabilmesi hedeflendi. Yeni dinozorların eklenmesiyle birlikte Dino Zones'un kart havuzu genişledi ve oyunun temel stratejik yapısı daha belirgin hale gelmeye başladı."
+    },
+    {
+      "date": "2026-06-10",
+      "title": "Oyun Arayüzleri Yenilendi",
+      "text": "Dino Zones'un kullanıcı arayüzleri kapsamlı bir güncellemeden geçirildi. Ana menü, kart alanları ve oyun içerisindeki temel arayüz bileşenleri daha anlaşılır ve kullanışlı olacak şekilde yeniden düzenlendi. Oyuncunun ihtiyaç duyduğu bilgilere daha hızlı ulaşabilmesi için arayüz yerleşimleri gözden geçirildi ve gereksiz görsel karmaşa azaltıldı. Menü geçişleri ve butonların yerleşimleri iyileştirilirken kart bilgilerinin daha rahat okunabilmesi için çeşitli düzenlemeler yapıldı. Bu güncelleme, ilerleyen dönemlerde oluşturulacak nihai görsel kimlik için de daha sağlam ve düzenli bir arayüz altyapısı oluşturdu."
+    },
+    {
+      "date": "2026-06-25",
+      "title": "Günlük Ödül ve Günlük Görev Sistemleri Eklendi",
+      "text": "Oyuncuların Dino Zones'a düzenli olarak geri dönmesini desteklemek amacıyla günlük ödül ve günlük görev sistemleri oyuna eklendi. Günlük ödül sistemi sayesinde oyuncular oyuna giriş yaptıklarında belirlenen ödülleri kazanabilecek bir ilerleme yapısına kavuştu. Bunun yanında oyuncuların her gün tamamlayabileceği görevlerden oluşan günlük görev sistemi geliştirildi. Bu görevlerin oyunculara farklı hedefler sunması ve karşılaşmalarda farklı stratejiler denemelerini teşvik etmesi amaçlandı. Yeni sistemler, Dino Zones'un yalnızca tek karşılaşmalardan oluşan bir kart oyunu yerine uzun vadeli oyuncu ilerlemesine sahip bir yapıya dönüşmesinin önemli adımlarından biri oldu."
+    },
+    {
+      "date": "2026-06-30",
+      "title": "Mağaza Sistemi Güncellendi",
+      "text": "Dino Zones'un oyun içi mağazası yeniden düzenlendi ve mevcut sistem üzerinde çeşitli geliştirmeler yapıldı. Mağazanın oyuncular tarafından daha kolay anlaşılabilmesi için arayüz yapısı iyileştirildi ve satın alınabilir içeriklerin sunumu yeniden ele alındı. Oyuncuların sahip oldukları kaynakları ve satın alabilecekleri içerikleri daha rahat takip edebilmesi için mağaza içerisindeki bilgi gösterimleri düzenlendi. Gelecekte oyuna eklenecek yeni kartlar, kozmetik içerikler ve farklı ödül türlerinin desteklenebilmesi için mağaza altyapısı daha genişletilebilir bir yapıya getirildi."
+    },
+    {
+      "date": "2026-07-05",
+      "title": "Ses Efektleri ve Oyun Geri Bildirimleri Eklendi",
+      "text": "Dino Zones'un karşılaşmalarını ve arayüz etkileşimlerini daha canlı hale getirmek amacıyla oyuna ses efektleri eklendi. Kartların oynanması, menü ve buton etkileşimleri ile çeşitli oyun içi olaylar artık sesli geri bildirimlerle destekleniyor. Seslerin yalnızca görsel aksiyonları desteklemesi değil, oyuncuya yaptığı işlemlerin sonucunu daha net hissettirmesi hedeflendi. Menü etkileşimlerinden savaş alanındaki kart hareketlerine kadar farklı bölümlerde kullanılan efektlerle oyunun genel hissi güçlendirildi. Bu güncellemeyle Dino Zones'un görsel ve mekanik sistemlerinin yanında ses tarafındaki temel altyapısı da oluşturulmuş oldu."
+    },
+    {
+      "date": "2026-11-01",
+      "title": "Görsel Kimlik ve Kart Sistemi Baştan Sona Yenilendi",
+      "text": "Dino Zones'un görsel tarzı baştan sona yenilendi. Tüm kartlar için eğlenceli, çizgi roman tarzında yeni dinozor illüstrasyonları hazırlandı ve kart sistemine eklendi. T-Rex, Triceratops, Spinosaurus, Dilophosaurus ve diğer tüm dinozorlar artık ortak ve tutarlı bir sanat stiline sahip. Oyuncu avatarları da yeni görsel stile uygun şekilde yeniden tasarlandı. Ana menü arka planı tamamen yenilenerek daha renkli, canlı ve çizgi film tarzında bir tarih öncesi dünyaya dönüştürüldü. Ana menü arayüzü de yeni sanat tarzına uyum sağlayacak şekilde güncellendi. Menü butonları, görev alanı, günlük ödül bölümü, profil alanı, ayarlar ve çıkış butonları daha yumuşak, sıcak ve oyunun genel atmosferine uygun bir tasarıma kavuştu. Kart arayüzünde enerji ve güç göstergeleri yenilendi, kart içerisindeki isim ve yetenek metinlerinin hizalamaları düzeltildi ve okunabilirlik artırıldı. Savaş alanındaki kartlar da yeni kart tasarımına geçirildi. Ayrıca daha önce kaydedilmiş destelerde kart görsellerinin oyuncunun elinde görünmemesine neden olan veri sorunu giderildi. Böylece hem oyuncunun hem de rakibin kartları artık savaş sırasında doğru görsellerle gösteriliyor. Bu büyük görsel güncellemenin ardından Dino Zones çok daha tutarlı, renkli ve kendine özgü bir görsel kimliğe kavuştu."
+    }
+  ],
+  "projects": [
+    {
+      "title": "Space Scientist",
+      "status": "Yayında",
+      "platform": "Windows · x64",
+      "icon": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/images/space_icon.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/images/space_1.png",
+        "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/images/space_2.png",
+        "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/images/space_3.png"
+      ],
+      "short_description": "Uzay temalı idle/clicker PC oyunu. Kaynak üret, sistemlerini geliştir ve bilimsel araştırmalarını büyüt.",
+      "description": "Tıklayarak kaynak topla, üretimini otomatikleştir ve yeni teknolojilerin kilidini aç. Space Scientist’te hangi araştırmaya önce yatırım yapacağını seçerek uzay laboratuvarını büyütürsün.",
+      "button": "↓ Windows için indir",
+      "url": "https://github.com/klovery35/melih-devhub-data/releases/download/space-scientist-v1.0.0/SpaceScientist_Setup.exe",
+      "distribution": {
+        "mode": "free",
+        "price": 0,
+        "version": "1.0.0",
+        "bytes": 49290231,
+        "tag": "space-scientist-v1.0.0",
+        "asset": "SpaceScientist_Setup.exe",
+        "sha256": "dae76b2c10ef80c312a32688f28ee9e708c4127bcc865ce58d3e9cc593c48246"
+      },
+      "en": {
+        "short_description": "Space-themed idle/clicker PC game. Produce resources, upgrade systems and expand scientific research.",
+        "description": "Click to collect resources, automate production and unlock technologies. Choose which research to invest in and grow your space laboratory.",
+        "status": "Released",
+        "button": "↓ Download for Windows"
+      }
+    },
+    {
+      "title": "Escape Your Fear",
+      "status": "Aktif geliştirme aşamasında",
+      "platform": "PC",
+      "icon": "",
+      "screenshots": [],
+      "short_description": "Çok oyunculu asimetrik korku deneyimi. Görevleri tamamla, takımınla hayatta kal ve kaçış yolunu bul.",
+      "description": "Escape Your Fear, çok oyunculu asimetrik korku deneyimi sunmayı hedefleyen bir PC oyunudur. Oyuncular görevleri tamamlayarak kaçmaya çalışırken gerilim, takım koordinasyonu ve hayatta kalma kararları ön plana çıkar. Oyun; görev sistemi, kurtulma mekanikleri ve kendine özgü özel oynanış sistemleri üzerine inşa edilmektedir. Atmosfer, oynanış hissi ve tekrar oynanabilirlik üzerinde aktif olarak çalışılmaktadır. Proje için oyun içi görseller, karakterler, çevre tasarımları ve genel görsel kimlik konusunda destek verebilecek bir tasarımcıya ihtiyaç vardır.",
+      "button": "Yakında",
+      "url": "",
+      "distribution": {
+        "mode": "upcoming",
+        "price": null
+      },
+      "cover": "assets/escape.svg",
+      "en": {
+        "short_description": "Asymmetric multiplayer horror. Complete objectives, survive with your team and find an escape route.",
+        "description": "An asymmetric multiplayer PC horror game focused on objectives, escape mechanics, tension, teamwork and survival decisions. Atmosphere, gameplay feel and replayability are in active development. The project is seeking a designer for in-game visuals, characters, environments and visual identity.",
+        "status": "In active development",
+        "button": "Yakında"
+      }
+    },
+    {
+      "title": "Dino Zones",
+      "status": "Aktif geliştirme aşamasında",
+      "platform": "PC",
+      "icon": "",
+      "screenshots": [],
+      "short_description": "Dinozor temalı stratejik kart oyunu. Kendi desteni oluştur, farklı dinozorların yeteneklerini kullan ve taktiksel karşılaşmalara gir.",
+      "description": "Dino Zones, dinozor temalı stratejik bir PC kart oyunudur. Oyuncular farklı dinozor kartlarından kendi destelerini oluşturarak özel yetenekler, enerji yönetimi ve kart kombinasyonları üzerinden taktiksel karşılaşmalara girer. Proje geliştirme sürecinde temel kart ve savaş sistemlerinden günlük görevler, günlük ödüller, mağaza ve oyuncu ilerleme sistemlerine kadar genişletildi. Oyunun görsel kimliği daha sonra baştan sona yenilenerek dinozor kartları, oyuncu avatarları, ana menü, savaş alanı ve arayüzler ortak bir çizgi roman ve çizgi film tarzına geçirildi. Dino Zones aktif olarak geliştirilmeye devam etmektedir.",
+      "button": "Yakında",
+      "url": "",
+      "distribution": {
+        "mode": "upcoming",
+        "price": null
+      },
+      "cover": "assets/dino.svg",
+      "en": {
+        "short_description": "Dinosaur-themed strategy card game. Build a deck, use unique abilities and compete in tactical battles.",
+        "description": "Build decks of dinosaur cards and compete using special abilities, energy management and card combinations. Development has expanded from the core card and battle systems to daily quests, rewards, a shop and progression. The cards, avatars, menus, battlefield and interfaces have been redesigned in a unified comic/cartoon style. Development is ongoing.",
+        "status": "In active development",
+        "button": "Yakında"
+      }
+    },
+    {
+      "title": "Smyrna",
+      "status": "Aktif geliştirme aşamasında",
+      "platform": "PC",
+      "icon": "",
+      "screenshots": [],
+      "short_description": "İzmir sokaklarında geçen bir şehir oyunu.",
+      "description": "Smyrna’da İzmir’i sokakları, kavşakları ve şehir içi trafiğiyle oyun dünyasına taşıyoruz. Godot’ta yol ağını ve araçların kavşaklardaki hareketlerini geliştiriyoruz.",
+      "button": "Yakında",
+      "url": "",
+      "distribution": {
+        "mode": "upcoming",
+        "price": null
+      },
+      "cover": "assets/smyrna.svg",
+      "en": {
+        "short_description": "A city game set in the streets of İzmir.",
+        "description": "Smyrna brings İzmir’s streets, junctions and urban traffic into a game world. Road networks and vehicle movement through junctions are being developed in Godot.",
+        "status": "In active development",
+        "button": "Yakında"
+      }
+    },
+    {
+      "title": "The Rise of Ephesus",
+      "status": "Aktif geliştirme aşamasında",
+      "platform": "PC",
+      "icon": "",
+      "screenshots": [],
+      "short_description": "Efes Antik Kenti’nde geçen bir PC oyunu.",
+      "description": "The Rise of Ephesus’ta oyuncuları Efes Antik Kenti’ne götürüyoruz. Oyun geliştirme aşamasında. Oynanış ayrıntılarını ve ilk görüntüleri ilerleyen dönemde bu sayfada paylaşacağız.",
+      "button": "Yakında",
+      "url": "",
+      "distribution": {
+        "mode": "upcoming",
+        "price": null
+      },
+      "cover": "assets/ephesus.svg",
+      "en": {
+        "short_description": "A PC game set in the ancient city of Ephesus.",
+        "description": "The Rise of Ephesus takes players to the ancient city of Ephesus. The game is in development; gameplay details and initial images will be shared later.",
+        "status": "In active development",
+        "button": "Yakında"
+      }
+    }
+  ],
+  "school_projects": [
+    {
+      "id": "gomulu-sistemler-odevleri",
+      "title": "Gömülü Sistem Projeleri",
+      "category": "Gömülü Sistemler",
+      "symbol": "🧩",
+      "short_description": "Gömülü sistemler dersi kapsamında geliştirilen uygulamalar, devre şemaları ve kaynak kodları. İncelemek istediğin projeyi seçebilirsin.",
+      "description": "Raspberry Pi Pico tabanlı gömülü sistem uygulamalarının devre fotoğraflarını, Fritzing şemalarını ve kaynak kodlarını bir araya getiren proje arşivi.",
+      "image": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/images/rgb-led-circuit.jpg",
+      "subprojects": [
+        {
+          "id": "raspberry-pi-pico-rgb-led",
+          "title": "Potansiyometre Kontrollü RGB LED | Raspberry Pi Pico",
+          "category": "Gömülü Sistemler",
+          "symbol": "💡",
+          "short_description": "Raspberry Pi Pico, ADC ve PWM kullanarak potansiyometre konumuna göre kırmızı, yeşil ve mavi arasında geçiş yapan RGB LED uygulaması.",
+          "description": "Raspberry Pi Pico kullanılarak geliştirilen bu projede, potansiyometre aracılığıyla RGB LED'in renk kontrolü gerçekleştirilmektedir. Potansiyometreden alınan analog sinyal, mikrodenetleyicinin ADC birimi tarafından okunarak dijital verilere dönüştürülür. Elde edilen değerlere göre PWM sinyalleri kullanılarak RGB LED'in renk kanalları kontrol edilir. Potansiyometrenin konumuna bağlı olarak kırmızı, yeşil ve mavi renkler arasında yumuşak geçişler sağlanır. Proje, MicroPython programlama dili kullanılarak geliştirilmiş olup analog veri okuma ve PWM tabanlı LED kontrolünün temel prensiplerini göstermektedir.",
+          "image": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/images/rgb-led-circuit.jpg",
+          "image_heading": "Gerçek Devre Fotoğrafı",
+          "image_alt": "Raspberry Pi Pico, potansiyometre ve RGB LED breadboard uygulaması",
+          "image_caption": "Breadboard üzerinde kurulan Raspberry Pi Pico ve RGB LED devresi.",
+          "gallery": [
+            {
+              "url": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/images/rgb-led-fritzing.png",
+              "heading": "Fritzing Devre Şeması",
+              "caption": "Raspberry Pi Pico ile potansiyometre ve ortak anot RGB LED bağlantıları."
+            }
+          ],
+          "downloads": [
+            {
+              "label": "MicroPython Kaynak Kodu (.py)",
+              "url": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/files/rgb-led-micropython.py",
+              "filename": "rgb-led-micropython.py"
+            },
+            {
+              "label": "Fritzing Devre Dosyası (.fzz)",
+              "url": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/files/rgb-led-fritzing.fzz",
+              "filename": "rgb-led-fritzing.fzz"
+            }
+          ],
+          "topics": [
+            "Raspberry Pi Pico",
+            "MicroPython",
+            "ADC (GP26)",
+            "PWM (GP16, GP17, GP18)",
+            "Ortak anot RGB LED",
+            "Potansiyometre",
+            "Thonny IDE",
+            "Fritzing"
+          ],
+          "sections": [
+            {
+              "heading": "Çalışma Prensibi",
+              "text": "Potansiyometre GP26 üzerindeki ADC girişinden 16 bit değer olarak okunur. Değer 0–2 aralığına ölçeklenir; ilk yarıda kırmızıdan yeşile, ikinci yarıda yeşilden maviye geçiş hesaplanır. PWM görev döngüleri ortak anot bağlantısı için terslenir."
+            },
+            {
+              "heading": "Donanım ve Yazılım",
+              "text": "Raspberry Pi Pico, ortak anot RGB LED, potansiyometre, breadboard ve bağlantı kabloları kullanılmıştır. Program Thonny IDE üzerinden MicroPython ile geliştirilmiştir. PWM frekansı 1 kHz, döngü bekleme süresi 20 ms olarak ayarlanmıştır."
+            }
+          ]
+        },
+        {
+          "id": "hexadecimal-sayac",
+          "title": "7 Segment Display ile İleri-Geri Hexadecimal Sayaç",
+          "category": "Gömülü Sistemler",
+          "symbol": "🔢",
+          "short_description": "İki buton ile 00–1F arasında ileri ve geri sayım yapan Raspberry Pi Pico uygulaması.",
+          "description": "EEE 313 Gömülü Sistemlere Giriş dersi kapsamında geliştirilen uygulamanın amacı, ortak anot 7 segment göstergede hexadecimal sayıların iki buton ile kontrol edilmesidir. Her basış sayacı yalnızca bir kez artırır veya azaltır; butona basılı tutulduğunda sayım tekrarlanmaz.",
+          "image": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/images/hexadecimal-sayac-devre.jpg",
+          "image_heading": "Gerçek Devre Fotoğrafı",
+          "image_alt": "Raspberry Pi Pico ve iki basamaklı 7 segment sayaç devresi",
+          "image_caption": "Breadboard üzerinde kurulan 7 segment sayaç devresi.",
+          "gallery": [
+            {
+              "url": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/images/hexadecimal-sayac-fritzing.png",
+              "heading": "Fritzing Devre Şeması",
+              "caption": "Raspberry Pi Pico, ortak anot 7 segment gösterge ve iki butonun bağlantıları."
+            }
+          ],
+          "downloads": [
+            {
+              "label": "MicroPython Kaynak Kodu (.py)",
+              "url": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/files/hexadecimal-sayac.py",
+              "filename": "hexadecimal-sayac.py"
+            },
+            {
+              "label": "Fritzing Devre Dosyası (.fzz)",
+              "url": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/files/hexadecimal-sayac.fzz",
+              "filename": "hexadecimal-sayac.fzz"
+            }
+          ],
+          "topics": [
+            "Raspberry Pi Pico",
+            "MicroPython",
+            "Thonny IDE",
+            "Ortak anot 7 segment",
+            "GPIO",
+            "Hexadecimal sayı sistemi",
+            "Buton debounce",
+            "Fritzing"
+          ],
+          "sections": [
+            {
+              "heading": "Uygulamanın Amacı",
+              "text": "Bir butonla 00 değerinden 1F değerine kadar artırmak, diğer butonla 1F değerinden 00 değerine kadar azaltmak. Her basışta yalnızca bir değişiklik yapılması hedeflenir."
+            },
+            {
+              "heading": "Çalışma Prensibi",
+              "text": "Sayaç 0 ile 31 arasında sınırlandırılır. Değerin üst ve alt hexadecimal basamakları, 16’ya bölme ve kalan alma işlemleriyle ayrılır. Ortak anot gösterge için segmentler aktif düşük mantıkla sürülür."
+            },
+            {
+              "heading": "Donanım ve Yazılım",
+              "text": "Sol gösterge GP0–GP6, sağ gösterge GP7–GP13, artırma butonu GP14 ve azaltma butonu GP15 üzerinden kontrol edilir. Dahili pull-up kullanılır. Program Thonny IDE ile MicroPython dilinde hazırlanmıştır."
+            },
+            {
+              "heading": "Buton Kontrolü (Debounce)",
+              "text": "Buton durumunun 30 ms boyunca kararlı kalması kontrol edilir. Yalnızca basma geçişinde sayım yapılır; basılı tutma tekrar sayım oluşturmaz. Döngüde 5 ms bekleme uygulanır."
+            }
+          ]
+        },
+        {
+          "id": "ders-mola-gostergesi",
+          "title": "LCD ile Ders ve Mola Göstergesi",
+          "category": "Gömülü Sistemler",
+          "symbol": "📚",
+          "short_description": "Raspberry Pi Pico ile iki butondan ders veya mola modu seçilir. LCD ve LED’ler seçilen modu gösterir.",
+          "description": "Melih Çağrı Dayı ve Roda Avşar tarafından EEE 313 dersi için geliştirilen bu uygulamada, 16×2 LCD’nin ilk satırında ekip üyelerinin adları, ikinci satırında ise seçilen modun mesajı yer alır.",
+          "image": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/images/ders-mola-devre.jpg",
+          "image_heading": "Gerçek Devre Fotoğrafı",
+          "image_alt": "Breadboard üzerindeki Pico ve LCD; ekranda Melih, Roda ve TAKE A BREAK yazıyor.",
+          "image_caption": "Mola modunda LCD’nin ikinci satırında “TAKE A BREAK” mesajı görülüyor.",
+          "gallery": [
+            {
+              "url": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/images/ders-mola-fritzing.png",
+              "heading": "Fritzing Devre Şeması",
+              "caption": "Raspberry Pi Pico, LCD, butonlar ve LED’lerin bağlantıları."
+            }
+          ],
+          "downloads": [
+            {
+              "label": "MicroPython Kaynak Kodu (.py)",
+              "url": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/files/ders-mola.py",
+              "filename": "ders-mola.py"
+            },
+            {
+              "label": "Fritzing Devre Dosyası (.fzz)",
+              "url": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/files/ders-mola.fzz",
+              "filename": "ders-mola.fzz"
+            }
+          ],
+          "topics": [
+            "Raspberry Pi Pico",
+            "MicroPython",
+            "16×2 LCD",
+            "Butonlar ve LED’ler",
+            "GPIO",
+            "Thonny IDE",
+            "Fritzing"
+          ],
+          "sections": [
+            {
+              "heading": "Çalışma Prensibi",
+              "text": "Devre mola modunda açılır. İlk butona basıldığında yeşil LED yanar ve ekranda “TAKE A BREAK” görünür. İkinci butona basıldığında kırmızı LED yanar ve mesaj “STUDY TIME” olarak değişir. Buton bırakıldığında seçilen mod korunur."
+            },
+            {
+              "heading": "Donanım ve Yazılım",
+              "text": "MicroPython programı GP0 ve GP1 üzerindeki butonları dahili pull-up ile okur. Kırmızı LED GP2’ye, yeşil LED GP3’e bağlıdır. LCD, GP6 ve GP7 kontrol hatları ve GP8–GP11 veri hatları üzerinden 4 bit modunda sürülür."
+            }
+          ]
+        },
+        {
+          "id": "toprak-nemi",
+          "title": "Toprak Nemi Takip ve Uyarı Sistemi",
+          "category": "Gömülü Sistemler",
+          "symbol": "🌱",
+          "short_description": "Raspberry Pi Pico, toprak nemini LCD’de gösterir. Toprak kuruduğunda kırmızı LED ve sesli uyarı sulama zamanını hatırlatır.",
+          "description": "Roda Avşar ile EEE 313 dersi için geliştirdiğimiz bu sistemde, bitkinin sulama ihtiyacını tek bakışta görebilmek için nem sensörünü RGB LED ve 16×2 LCD ile birleştirdik.",
+          "image": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/images/toprak-nemi.jpg",
+          "image_heading": "Gerçek Devre Fotoğrafı",
+          "image_alt": "Breadboard üzerinde Raspberry Pi Pico, LCD ve yanan yeşil LED",
+          "image_caption": "Yeşil ışık, ölçümün nemli aralıkta olduğunu gösteriyor.",
+          "gallery": [
+            {
+              "url": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/images/toprak-nemi-fritzing.png",
+              "heading": "Fritzing Devre Şeması",
+              "caption": "Nem sensörü, LCD, RGB LED ve buzzer bağlantıları."
+            }
+          ],
+          "downloads": [
+            {
+              "label": "MicroPython Kaynak Kodu (.py)",
+              "url": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/files/toprak-nemi.py",
+              "filename": "toprak-nemi.py"
+            },
+            {
+              "label": "Fritzing Devre Dosyası (.fzz)",
+              "url": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/files/toprak-nemi.fzz",
+              "filename": "toprak-nemi.fzz"
+            }
+          ],
+          "topics": [
+            "Raspberry Pi Pico",
+            "MicroPython",
+            "ADC",
+            "Kalibrasyon",
+            "16×2 LCD",
+            "RGB LED",
+            "Buzzer",
+            "Fritzing"
+          ],
+          "sections": [
+            {
+              "heading": "Ölçüm ve Kalibrasyon",
+              "text": "Pico, GP26 girişinden aldığı 16 ölçümün ortalamasını hesaplar. Kuru ve ıslak referans değerlerini kullanarak sonucu %0–100 aralığına dönüştürür. LCD’deki yüzde bu iki noktaya göre tahmini nemi gösterir."
+            },
+            {
+              "heading": "Renkler ve Sesli Uyarı",
+              "text": "Nem %30’un altındaysa LED kırmızı yanar ve buzzer iki saniyede bir kısa ses verir. %30–74 arasında yeşil, %75 ve üzerinde mavi ışık yanar. Bu iki durumda sesli uyarı kapanır."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "opamp-vu-metre",
+      "title": "10 Katmanlı Op-Amp Tabanlı VU Metre",
+      "category": "Analog Elektronik",
+      "symbol": "🎚️",
+      "short_description": "Ses sinyalinin seviyesini on kademeli görsel bir göstergeyle ifade etmeyi amaçlayan, işlemsel yükselteç temelli analog elektronik projesi.",
+      "description": "VU metre, ses sinyalinin seviyesini görsel olarak takip etmeye yarayan bir ölçüm/gösterge sistemidir. Bu çalışma, op-amp tabanlı analog devre yaklaşımıyla ses sinyalinin genliğini farklı eşik seviyelerinde değerlendirerek 10 kademeli bir gösterge oluşturma fikrine odaklanır.",
+      "image": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/images/vu-metre-devre-semasi.png",
+      "topics": [
+        "İşlemsel yükselteçler",
+        "Analog karşılaştırma",
+        "Eşik gerilimleri",
+        "Ses seviyesi gösterimi",
+        "Devre tasarımı"
+      ],
+      "sections": [
+        {
+          "heading": "Ne İşe Yarar?",
+          "text": "Bir ses sinyalinin anlık düzeyi arttıkça veya azaldıkça bunu görsel kademeler üzerinden anlaşılır hâle getirir."
+        },
+        {
+          "heading": "Çalışma Prensibi",
+          "text": "Op-amp tabanlı karşılaştırma kademeleri, girişteki sinyal seviyesini belirlenen referanslarla karşılaştırır ve ilgili kademeyi etkinleştirir."
+        },
+        {
+          "heading": "Mühendislik Açısından",
+          "text": "Analog devreler, sinyal koşullandırma, referans seviyesi oluşturma ve karşılaştırıcı mantığı gibi konuları bir araya getirir."
+        },
+        {
+          "heading": "Değerlendirme Kriterleri",
+          "text": "Kademelerin tutarlılığı, referans eşiklerinin seçimi ve farklı giriş seviyelerinde göstergenin anlaşılır tepki vermesi önemlidir."
+        }
+      ]
+    },
+    {
+      "id": "1-ghz-horn-anten",
+      "title": "1 GHz Horn Radar Anteni",
+      "category": "RF ve Anten",
+      "symbol": "📡",
+      "short_description": "1 GHz merkez frekansı hedefiyle geliştirilen, çift ridge yapılı horn anten tasarımı. Yeni geometri, simülasyon sonuçları ve ilk prototip yaklaşımı birlikte sunulmaktadır.",
+      "description": "Bu çalışma, yaklaşık 1 GHz civarında çalışacak bir çift ridge horn antenin CST ortamında geliştirilmesine odaklanır. Tasarım sürecinde horn geometrisi, ridge yapısı, besleme yaklaşımı ve geri dönüş kaybı davranışı değerlendirilmiştir. Proje, yalnızca bir geometri denemesi olmaktan ziyade ölçü, besleme ve performans ilişkisini anlamaya dönük bir mühendislik geliştirme süreci olarak ele alınmıştır.",
+      "image": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/images/horn-anten-yeni-tasarim.webp",
+      "image_heading": "Yeni Ana Tasarım",
+      "image_alt": "1 GHz horn radar anteninin güncel 3B tasarımı",
+      "image_caption": "Projede kullanılan güncel horn anten tasarımının 3B görünümü.",
+      "specs": [
+        {
+          "label": "Hedef Çalışma Aralığı",
+          "value": "0.8 – 1.2 GHz"
+        },
+        {
+          "label": "Referans Alınan Yapı",
+          "value": "Double Ridged Horn Antenna yaklaşımı"
+        },
+        {
+          "label": "Besleme Yaklaşımı",
+          "value": "N-Type konnektör ve ridge besleme yapısı"
+        },
+        {
+          "label": "Simülasyon Ortamı",
+          "value": "CST Studio Suite"
+        },
+        {
+          "label": "Empedans Hedefi",
+          "value": "50 Ω"
+        },
+        {
+          "label": "Kullanım Odağı",
+          "value": "Yönlü RF / radar benzeri deneysel çalışma"
+        }
+      ],
+      "topics": [
+        "1 GHz RF",
+        "Double-ridged horn",
+        "CST Studio",
+        "S11",
+        "Empedans uyumu",
+        "Yönlülük",
+        "Radyasyon davranışı"
+      ],
+      "sections": [
+        {
+          "heading": "Genel Bakış",
+          "text": "Tasarım yaklaşımı, ticari double-ridged horn antenlerin geniş bantlı davranışından ilham alınarak 1 GHz civarına uygun bir öğrenci projesi geliştirmek üzerine kurulmuştur."
+        },
+        {
+          "heading": "Uygulama Amacı",
+          "text": "Horn antenler yönlü yayılım ve alım gerektiren RF uygulamalarında kullanılır. Bu proje, radar benzeri bir düzenekte yönlü yapı elde etmek ve 1 GHz bölgesinde kabul edilebilir uyum performansı incelemek amacıyla geliştirilmiştir."
+        },
+        {
+          "heading": "Teknik Yaklaşım",
+          "text": "Geometri, ridge yapısı ve besleme bölgesi birlikte değerlendirilerek S11 davranışı iyileştirilmeye çalışılmıştır. Tasarım sürecinde farklı gövde ve besleme düzenleri karşılaştırılmıştır."
+        },
+        {
+          "heading": "Performans Sonuçları",
+          "text": "Detay bölümünde yer alan grafik mevcut tasarımın S11 sonucunu göstermektedir. En derin dip yaklaşık 0.68 GHz civarında görülmekte, 0.9 GHz çevresinde ikinci bir iyileşme oluşmaktadır. Bu nedenle grafik verimlilikten çok geri dönüş kaybı / eşleşme performansını temsil etmektedir."
+        }
+      ],
+      "gallery": [
+        {
+          "url": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/images/horn-anten-s11-sonucu.png",
+          "heading": "S11 / Return Loss Sonucu",
+          "caption": "Güncel tasarım için elde edilen S-Parameters [Magnitude] grafiği."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/images/cift-kanatcikli-anten-tasarimi.png",
+          "heading": "İlk Prototip Tasarımı",
+          "caption": "Projede daha önce kullanılan ilk prototip / önceki tasarım yaklaşımı."
+        }
+      ],
+      "downloads": [
+        {
+          "label": "CST Proje Dosyası (.cst)",
+          "url": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/files/hornradar_v41.cst",
+          "filename": "hornradar_v41.cst"
+        }
+      ],
+      "links": [
+        {
+          "label": "Referans Ürün Sayfası (DRHA2G)",
+          "url": "https://theemcshop.com/emc-test-equipment/double-ridged-horn-antennas/drha2g-double-ridged-horn-antenna/"
+        }
+      ]
+    },
+    {
+      "id": "cagri-watch",
+      "title": "Çağrı Watch",
+      "category": "Kişisel Proje",
+      "symbol": "⌚",
+      "short_description": "Hediye amacıyla geliştirilen, dokunmatik ekranlı ve Bluetooth destekli akıllı saat denemesi. Saat, tarih, adım sayar ve temel yardımcı araçlar tek arayüzde birleştirilmiştir.",
+      "description": "Çağrı Watch, hediye amaçlı geliştirilen kişisel bir akıllı saat çalışmasıdır. Projede amaç; şık ve kullanışlı bir saat arayüzü oluşturarak temel günlük özellikleri taşınabilir bir cihaz üzerinde bir araya getirmektir. Detaylı donanım şemaları veya düşük seviye uygulama ayrıntılarından ziyade, proje genel yaklaşımı ve sunduğu özellikler öne çıkarılmıştır.",
+      "specs": [
+        {
+          "label": "Platform",
+          "value": "ESP32-S3 tabanlı dokunmatik geliştirme kartı"
+        },
+        {
+          "label": "Bağlantı",
+          "value": "Bluetooth Low Energy (BLE)"
+        },
+        {
+          "label": "Amaç",
+          "value": "Hediye amaçlı kişisel akıllı saat projesi"
+        },
+        {
+          "label": "Arayüz",
+          "value": "Dokunmatik ekran ve çok sayfalı menü"
+        },
+        {
+          "label": "Telefon Tarafı",
+          "value": "iPhone ile saat / hava durumu eşitleme"
+        },
+        {
+          "label": "Durum",
+          "value": "Fonksiyonel prototip"
+        }
+      ],
+      "topics": [
+        "Dijital saat",
+        "Tarih",
+        "Batarya göstergesi",
+        "Adım sayar",
+        "Bluetooth eşitleme",
+        "Hava durumu",
+        "Çoklu alarm",
+        "Notlar",
+        "Hesap makinesi",
+        "Stopwatch"
+      ],
+      "sections": [
+        {
+          "heading": "Projenin Amacı",
+          "text": "Bu çalışma, hediye amacıyla hazırlanan kişisel bir akıllı saat prototipidir. Günlük kullanımda işe yarayacak temel özellikleri basit ve hoş bir arayüz altında toplamak hedeflenmiştir."
+        },
+        {
+          "heading": "Öne Çıkan Özellikler",
+          "text": "Saat ve tarih gösterimi, batarya yüzdesi, adım sayar, hava durumu, çoklu alarm, notlar, hesap makinesi, mini oyun, kronometre ve ayarlar menüsü gibi işlevler projede yer almaktadır."
+        },
+        {
+          "heading": "Bağlantı Yapısı",
+          "text": "Projede Wi-Fi yerine Bluetooth kullanılmıştır. iPhone üzerinden gerçek saat bilgisi ve hava durumu verisi BLE ile saate eşitlenebilmektedir."
+        }
+      ],
+      "links": [
+        {
+          "label": "Bluetooth / iPhone Eşitleme Sayfası",
+          "url": "https://sparkly-croquembouche-b7ec35.netlify.app/"
+        }
+      ],
+      "url": "https://sparkly-croquembouche-b7ec35.netlify.app/",
+      "button": "Bluetooth Eşitleme Sayfasını Aç"
+    }
+  ]
+}

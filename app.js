@@ -151,6 +151,7 @@ function renderProjects() {
     const actions = el("div", { className: "card-actions" }, [detail, open]);
     const feature=project.distribution?.mode==="free";
     const panel=el("article",{className:"project-card"+(feature?" featured":"")},[top,description,actions]);
+    if(project.cover) panel.prepend(el("img",{className:"game-cover",src:project.cover,alt:project.title+" — konsept kapak"}));
     if(feature) {
       const cover=el("img",{className:"cover",src:project.screenshots[0],alt:"Space Scientist oyun ekranı"});
       panel.prepend(cover);
@@ -183,6 +184,7 @@ function renderProjectDetail(slug) {
   ]);
   const hero = el("div", { className: "detail-hero" }, [info, projectIcon(project, "detail-icon")]);
   const card = el("article", { className: "detail-card" }, [hero]);
+  if(project.cover) card.append(el("img",{className:"game-cover",src:project.cover,alt:project.title+" — konsept kapak"}));
   card.append(el("p", { className: "detail-description", text: project.description || project.short_description || "" }));
 
   if(project.distribution?.mode==="free"){
@@ -239,40 +241,13 @@ function renderDevlog() {
 }
 
 function renderHome() {
-  setHeading("home");
-  clearContent();
-
-  const about = el("article", { className: "text-card home-about" }, [
-    el("p",{className:"section-label",text:"HAKKIMDA"}),
-    el("p",{className:"about-lead",text:"İzmir Demokrasi Üniversitesi Elektrik-Elektronik Mühendisliği 4. sınıf öğrencisiyim."}),
-    el("p",{text:"CST’de 1 GHz radar anteni tasarlıyor, Raspberry Pi Pico ile sensör devreleri kuruyorum. Klovery Games adıyla da Godot’ta bağımsız oyunlar geliştiriyorum."}),
-    el("a",{className:"button primary",href:"cv.html",text:"Özgeçmişimi görüntüle →"})
-  ]);
-  about.id = "hakkimda";
-  content.append(about);
-
-  const grid = el("div", { className: "home-overview-grid" });
-  const addCard = (icon, title, description, linkText, href, external = false) => {
-    const link = el("a", {
-      className: "overview-link",
-      href,
-      text: linkText,
-      target: external ? "_blank" : undefined,
-      rel: external ? "noopener noreferrer" : undefined
-    });
-    grid.append(el("article", { className: "text-card overview-card" }, [
-      el("span", { className: "overview-icon", text: icon }),
-      el("h2", { text: title }),
-      el("p", { text: description }),
-      link
-    ]));
-  };
-  addCard("⚡", "Mühendislik Projeleri", "1 GHz horn anten, gömülü sistemler ve analog devreler. Şemalar, ölçüm yöntemleri ve kaynak kodları.", "Projeleri incele →", "projeler.html");
-  addCard("🎮", "Klovery Games", "Space Scientist, Escape Your Fear ve Dino Zones için oyun sayfaları ve geliştirme bilgileri.", "Oyunları keşfet →", "oyunlar.html");
-  content.append(grid, el("div",{className:"detail-actions"},[
-    el("a",{className:"overview-link",href:"devlog.html",text:"Geliştirme günlüğü →"}),
-    el("a",{className:"overview-link",href:"https://buymeacoffee.com/KloverY",text:"Oyunları destekle ↗"})
-  ]));
+ setHeading("home"); clearContent();
+ content.append(el("article",{className:"text-card home-about"},[
+ el("h2",{text:"Hakkımda"}),el("p",{text:"İzmir Demokrasi Üniversitesi Elektrik-Elektronik Mühendisliği 4. sınıf öğrencisiyim. Elektronik devre tasarımı, gömülü sistemler ve yazılım alanlarında çalışmalar gerçekleştiriyorum."}),el("p",{text:"Mühendislik çalışmalarımın yanı sıra Klovery Games adı altında bağımsız oyunlar geliştiriyorum. Bu internet sitesinde projelerimi, oyunlarımı ve geliştirme süreçlerimi paylaşıyorum."})]));
+ content.append(el("h2",{className:"section-title",text:"Çalışma alanlarım"}));
+ const grid=el("div",{className:"home-overview-grid"});
+ for(const [title,desc,href,img,link] of [["Mühendislik","Elektronik, gömülü sistemler, RF ve teknik projeler.","projeler.html","assets/engineering.svg","Projeleri incele →"],["Klovery Games","Bağımsız oyunlar ve geliştirme süreçleri.","oyunlar.html","assets/gaming.svg","Oyunları incele →"]])grid.append(el("article",{className:"text-card overview-card"},[el("img",{className:"area-art",src:img,alt:""}),el("h2",{text:title}),el("p",{text:desc}),el("a",{className:"button",href,text:link})]));
+ content.append(grid);
 }
 
 function renderCV() {
@@ -292,7 +267,7 @@ function renderCV() {
   section("Gömülü sistemler","Raspberry Pi Pico ve MicroPython ile RGB LED kontrolü, onaltılık sayaç, ders ve mola göstergesi ve sesli uyarı veren toprak nemi takip sistemi geliştirdim.","projeler.html#project/gomulu-sistemler-odevleri");
   section("Bağımsız oyun geliştirme","Klovery Games adıyla Godot kullanarak PC oyunları geliştiriyorum. Projelerim arasında Space Scientist ve Dino Zones yer alıyor.","oyunlar.html");
   section("Teknik beceriler","Python · MATLAB · Proteus 8 · Excel · CST Studio Suite · MicroPython · Arduino · Raspberry Pi Pico · Fritzing · Godot");
-  section("Diller ve ek bilgiler","Türkçe (ana dil) · İngilizce (B2) · B sınıfı sürücü belgesi");
+  section("Diller ve ek bilgiler","Türkçe (ana dil) · İngilizce (B2) · Fransızca (A2) · B sınıfı sürücü belgesi");
   section("Voleybol","İzmir Yıldız Voleybol’da pasör, üniversite takımında smaçör olarak oynadım. Dört kez fakülte şampiyonluğu kazandım.");
   const pdf=el("a",{className:"button primary",href:"Melih-Cagri-Dayi-CV.pdf",text:"↓ CV’yi indir (PDF)"});
   pdf.download="Melih-Cagri-Dayi-CV.pdf";
@@ -590,11 +565,12 @@ function renderRoute() {
 }
 async function loadData() {
   try {
-    const response = await fetch(DATA_URL, { cache: "no-store" });
+    let response; try { response = await fetch(DATA_URL, { cache: "no-store" }); } catch {}
+    if (!response?.ok) response = await fetch("devlog.json");
     if (!response.ok) throw Error(`HTTP ${response.status}`);
     const data = await response.json();
     appData = {
-      projects: Array.isArray(data.projects) ? data.projects : [],
+      projects: Array.isArray(data.projects) ? data.projects.map(p=>localStorage.getItem("klovery-language")==="en"?{...p,...p.en}:p) : [],
       devlog: Array.isArray(data.devlog) ? data.devlog : [],
       school_projects: Array.isArray(data.school_projects) ? data.school_projects : []
     };

@@ -11,10 +11,11 @@
   <link rel="icon" href="assets/klovery_icon.webp">
   <link rel="preconnect" href="https://raw.githubusercontent.com">
   <title>Melih Çağrı Dayı | Mühendislik ve Oyun Geliştirme</title>
-  <link rel="stylesheet" href="styles.css?v=31">
+  <link rel="stylesheet" href="styles.css?v=40">
   <script src="firebase-config.js"></script>
   <script type="module" src="reactions.js?v=4"></script>
-  <script src="app.js?v=31" defer></script>
+  <script src="app.js?v=40" defer></script>
+<script src="language.js?v=4" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -23,15 +24,16 @@
         <img src="assets/klovery_icon.webp" alt="" class="brand-icon">
         <span>
           <strong>Melih Çağrı Dayı</strong>
-          <small>Kişisel Portföy</small>
+          <small>Klovery Games</small>
         </span>
       </a>
 
       <nav class="desktop-nav nav-list" aria-label="Site bölümleri">
         <a href="index.html" data-page="home"><span>🏠</span> Ana Sayfa</a>
         <a href="cv.html" data-page="cv"><span>📄</span> Özgeçmiş</a>
-        <a href="oyunlar.html" data-page="games"><span>🎮</span> Oyunlar</a>
-        <a href="projeler.html" data-page="school"><span>📁</span> Projeler</a>
+        <a href="oyunlar.html" data-page="games"><span>🎮</span> Klovery Games</a>
+        <a href="projeler.html" data-page="school"><span>📁</span> Mühendislik</a>
+        <a href="gunluk.html" data-page="daily"><span>🧩</span> Günlük Oyunlar</a>
         <a href="devlog.html" data-page="devlog"><span>📝</span> Devlog</a>
       </nav>
 
@@ -67,8 +69,9 @@
       <nav id="mobile-nav" class="mobile-nav nav-list" aria-label="Mobil site bölümleri">
         <a href="index.html" data-page="home"><span>🏠</span> Ana Sayfa</a>
         <a href="cv.html" data-page="cv"><span>📄</span> Özgeçmiş</a>
-        <a href="oyunlar.html" data-page="games"><span>🎮</span> Oyunlar</a>
-        <a href="projeler.html" data-page="school"><span>📁</span> Projeler</a>
+        <a href="oyunlar.html" data-page="games"><span>🎮</span> Klovery Games</a>
+        <a href="projeler.html" data-page="school"><span>📁</span> Mühendislik</a>
+        <a href="gunluk.html" data-page="daily"><span>🧩</span> Günlük Oyunlar</a>
         <a href="devlog.html" data-page="devlog"><span>📝</span> Devlog</a>
         <section class="sidebar-contact" aria-label="İletişim bağlantıları">
         <h2>İletişim</h2>
@@ -86,8 +89,8 @@
       </nav>
 
       <section class="content-wrap" aria-live="polite">
-        <div class="page-heading">
-          <p class="eyebrow">KİŞİSEL PORTFÖY</p>
+        <div class="language-switch"><button id="lang-tr">TR</button><button id="lang-en">EN</button></div><div class="page-heading">
+          
           <h1 id="page-title">Melih Çağrı Dayı</h1>
           <p id="page-subtitle" class="page-subtitle" hidden></p>
         </div>
