@@ -1,5 +1,14 @@
 "use strict";
 
+let englishMode=false;
+try {englishMode=localStorage.getItem("klovery-language")==="en"}catch{}
+let reactionsFailed=false;
+if (/\/(oyunlar|projeler)\.html$/.test(location.pathname)) {
+  import("./reactions.js?v=4.4").catch(()=>{
+    reactionsFailed=true;
+    document.querySelectorAll(".reaction-message").forEach(m=>m.textContent="Tepkiler şu anda kullanılamıyor.");
+  });
+}
 const DATA_URL = "https://raw.githubusercontent.com/klovery35/melih-devhub-data/refs/heads/main/devlog.json";
 
 const pageTitle = document.querySelector("#page-title");
@@ -100,7 +109,7 @@ function showStatus(message, isError = false) {
 
 function gameInfo(game) {
   const d=game.distribution;
-  return "Ücretsiz · v"+d.version+" · "+(d.bytes/1000000).toLocaleString("tr-TR",{maximumFractionDigits:1})+" MB";
+  return "Ücretsiz · v"+d.version+" · "+(d.bytes/1000000).toLocaleString(englishMode?"en":"tr-TR",{maximumFractionDigits:1})+" MB";
 }
 async function countDownloads(game,holder) {
   const d=game.distribution;
@@ -108,7 +117,7 @@ async function countDownloads(game,holder) {
     const res=await fetch("https://api.github.com/repos/klovery35/melih-devhub-data/releases/tags/"+encodeURIComponent(d.tag));
     if(!res.ok)return;
     const asset=(await res.json()).assets.find(a=>a.name===d.asset);
-    if(Number.isInteger(asset?.download_count)) holder.append(el("small",{text:asset.download_count.toLocaleString("tr-TR")+" indirme · bu sürüm"}));
+    if(Number.isInteger(asset?.download_count)) holder.append(el("small",{text:asset.download_count.toLocaleString(englishMode?"en":"tr-TR")+" indirme · bu sürüm"}));
   } catch { /* Statistics are optional. */ }
 }
 function gallery(sources,start,label) {
@@ -250,30 +259,19 @@ function renderHome() {
  content.append(grid);
 }
 
-function renderCV() {
-  setHeading("home","Melih Çağrı Dayı","Elektrik-Elektronik Mühendisliği öğrencisi · Bağımsız oyun geliştirici");
-  clearContent();
-  const card = el("article",{className:"text-card cv-body"});
-  card.append(el("a",{href:"mailto:melihcagridayi@gmail.com",text:"melihcagridayi@gmail.com"}),document.createTextNode("  ·  "),el("a",{href:"https://github.com/klovery35",text:"github.com/klovery35"}));
-  const section = (title,text,href) => {
-    card.append(el("h2",{text:title}),el("p",{text}));
-    if(href) card.append(el("a",{href,text:"Çalışmaları incele →"}));
-  };
+function renderCV(){
+ setHeading("home","Melih Çağrı Dayı","Elektrik-Elektronik Mühendisliği");clearContent();
+ const card=el("article",{className:"cv-layout"});
+ const section=(title,text)=>card.append(el("section",{className:"text-card cv-section"},[el("h2",{text:title}),el("p",{text})]));
+ section("Profil","Analog ve dijital devre tasarımı, gömülü sistemler ve programlamaya ilgi duyan 4. sınıf Elektrik-Elektronik Mühendisliği öğrencisiyim. Stajlar ve bireysel öğrenme ile teknik becerilerimi geliştiriyorum. İletişim ve ekip çalışması becerilerimle mühendislik projelerine katkı sağlamayı hedefliyorum.");
   section("Eğitim","İzmir Demokrasi Üniversitesi · Elektrik-Elektronik Mühendisliği · Lisans, 2019 – devam ediyor · 4. sınıf");
   section("Alkın Kompresör · Ar-Ge stajı", "11 Ağustos – 5 Eylül 2025 · Elektronik kontrol sistemlerinin geliştirilmesine ve testlerine katıldım. Devre tasarımı, mikrodenetleyici programlama ve sistem entegrasyonu üzerine çalıştım.");
   section("Eti Soda A.Ş. · Elektrik bakım ve işletme stajı", "12 Ağustos – 9 Eylül 2024 · Yüksek gerilim sistemleriyle çalışan ekipte arıza tespiti ve motor değişimi çalışmalarına katıldım. Güneş enerjisi santralleri hakkında bilgi edindim.");
   section("Dokuz Eylül Üniversitesi · Mühendislik Fakültesi stajı", "21 Ağustos – 18 Eylül 2023 · Arduino projelerinde sensör ve motor bağlantıları kurdum, veri toplama ve işleme uygulamaları geliştirdim.");
-  section("RF ve anten tasarımı","1 GHz radar uygulaması için çift sırtlı horn anten tasarladım. CST Studio Suite’te besleme geometrisinin giriş uyumuna etkisini frekans alanında inceledim.");
-  section("Gömülü sistemler","Raspberry Pi Pico ve MicroPython ile RGB LED kontrolü, onaltılık sayaç, ders ve mola göstergesi ve sesli uyarı veren toprak nemi takip sistemi geliştirdim.","projeler.html#project/gomulu-sistemler-odevleri");
-  section("Bağımsız oyun geliştirme","Klovery Games adıyla Godot kullanarak PC oyunları geliştiriyorum. Projelerim arasında Space Scientist ve Dino Zones yer alıyor.","oyunlar.html");
-  section("Teknik beceriler","Python · MATLAB · Proteus 8 · Excel · CST Studio Suite · MicroPython · Arduino · Raspberry Pi Pico · Fritzing · Godot");
   section("Diller ve ek bilgiler","Türkçe (ana dil) · İngilizce (B2) · Fransızca (A2) · B sınıfı sürücü belgesi");
   section("Voleybol","İzmir Yıldız Voleybol’da pasör, üniversite takımında smaçör olarak oynadım. Dört kez fakülte şampiyonluğu kazandım.");
-  const pdf=el("a",{className:"button primary",href:"Melih-Cagri-Dayi-CV.pdf",text:"↓ CV’yi indir (PDF)"});
-  pdf.download="Melih-Cagri-Dayi-CV.pdf";
-  const printBtn=el("button",{className:"button primary",text:"Yazdır / PDF olarak kaydet"});
-  printBtn.onclick=()=>window.print();
-  content.append(el("div",{className:"cv-tools"},[pdf,printBtn]),card);
+ section("Teknik beceriler","Excel · Python · Proteus 8 · MATLAB · Godot");
+ content.append(card);
 }
 
 function schoolVisual(p, large = false) {
@@ -531,7 +529,7 @@ function renderSchoolDetail(slug) {
 
 function reactionArea(id) {
   const wrapper=el("div",{className:"reaction-widget"});wrapper.dataset.reactionId=id;
-  wrapper.append(el("p",{className:"reaction-label",text:"Bu çalışmayı nasıl buldun?"}),el("div",{className:"reaction-buttons"}),el("small",{className:"reaction-message",text:"Tepkiler yükleniyor…"}));
+  wrapper.append(el("p",{className:"reaction-label",text:"Bu çalışmayı nasıl buldun?"}),el("div",{className:"reaction-buttons"}),el("small",{className:"reaction-message",text:reactionsFailed?"Tepkiler şu anda kullanılamıyor.":"Tepkiler yükleniyor…"}));
   return wrapper;
 }
 function addGameReactions(){
@@ -565,12 +563,21 @@ function renderRoute() {
 }
 async function loadData() {
   try {
-    let response; try { response = await fetch(DATA_URL, { cache: "no-store" }); } catch {}
-    if (!response?.ok) response = await fetch("devlog.json");
-    if (!response.ok) throw Error(`HTTP ${response.status}`);
-    const data = await response.json();
+    const getData=async(url,signal)=>{
+      const res=await fetch(url,{cache:"no-cache",signal});
+      if (!res.ok) throw Error(String(res.status));
+      const data=await res.json();
+      if(!["projects","devlog","school_projects"].every(k=>Array.isArray(data[k])))throw Error("Invalid data");
+      return data;
+    };
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),4000);
+    let data;
+    try{data=await getData(DATA_URL,controller.signal)}
+    catch{data=await getData("devlog.json")}
+    finally{clearTimeout(timeout)}
     appData = {
-      projects: Array.isArray(data.projects) ? data.projects.map(p=>localStorage.getItem("klovery-language")==="en"?{...p,...p.en}:p) : [],
+      projects: Array.isArray(data.projects) ? data.projects.map(p=>englishMode?{...p,...p.en}:p) : [],
       devlog: Array.isArray(data.devlog) ? data.devlog : [],
       school_projects: Array.isArray(data.school_projects) ? data.school_projects : []
     };

@@ -1,53 +1,259 @@
-// Each row: two or more independent clues for a letter. Turkish normalization is server-side.
-const bank={
- A:[['Elektrik akımının birimi','amper'],['Türkiye’nin başkenti','ankara'],['Arıların yaşadığı yapı','arı kovanı']],
- B:[['Bal üreten böcek','bal arısı'],['Denizde yaşayan solungaçlı canlı','balık'],['Ağaç gövdesindeki dal çıkıntısı','budak']],
- C:[['Adana’nın doğusundaki ilçe','ceyhan'],['Gösterişli tüyleriyle bilinen, adı cennet ile başlayan kuş','cennet kuşu'],['Sert kabuklu, içi yenilen bir yemiş','ceviz']],
- Ç:[['Çay içilen küçük kap','çay bardağı'],['Toprağı kazmaya yarayan alet','çapa'],['İçinde çiçek yetiştirilen kap değil, bitkinin renkli bölümü','çiçek']],
- D:[['Okyanustan küçük büyük tuzlu su kütlesi','deniz'],['Dişleri tedavi eden kişi','diş hekimi'],['Bir günü gösteren tarih yaprağı değil, yağmur tanesi','damla']],
- E:[['Ege kıyısındaki antik kent','efes'],['Un ve suyla yapılan temel gıda','ekmek'],['Elektrik yüklerinin hareketiyle ilgili enerji türü','elektrik']],
- F:[['Bir saniyedeki titreşim sayısı','frekans'],['Fotoğraf çeken cihaz','fotoğraf makinesi'],['Bir ülkenin para birimi olarak kullanılan İsviçre parası','frank']],
- G:[['Dünya’ya ışık veren yıldız','güneş'],['Milyarlarca yıldızdan oluşan büyük gök sistemi','galaksi'],['Bir nesneyi görmek için kullanılan organ','göz']],
- H:[['Havada uçan motorlu taşıt, döner kanatlı','helikopter'],['Yedi günlük zaman dilimi','hafta'],['Elektrik frekansının birimi','hertz']],
- I:[['Görmeyi sağlayan fiziksel olgu','ışık'],['Sıcaklık artışıyla ilişkili enerji aktarımı','ısı'],['Yeşil yapraklı bir sebze','ıspanak']],
- K:[['Yazı yazmaya yarayan araç','kalem'],['Okumak için kullanılan basılı eser','kitap'],['Kışın gökten düşen beyaz yağış','kar']],
- L:[['Ekşi sarı turunçgil','limon'],['Işık veren elektrikli araç','lamba'],['Bin mililitrelik hacim birimi','litre']],
- M:[['Dünya’nın kırmızı gezegen komşusu','mars'],['Uzunluk birimi','metre'],['Bir şehrin toplu taşıma raylı sistemi','metro']],
- N:[['Havadaki su buharı miktarı','nem'],['Bir bitkinin güzel kokulu yapraklı türü','nane'],['Atom çekirdeğindeki yüksüz parçacık','nötron']],
- O:[['Ağaçlarla kaplı geniş alan','orman'],['Elektrik direncinin birimi','ohm'],['Dünyanın çevresindeki büyük tuzlu su kütlesi','okyanus']],
- Ö:[['Bir şeyin boyutunu belirleme işlemi','ölçüm'],['Okulda ders veren kişi','öğretmen'],['Bir metnin kısa anlatımı','özet']],
- P:[['Pirinçle yapılan yemek','pilav'],['Elektrik enerjisi depolayan küçük kaynak','pil'],['Bir yazılım dili, yılan adıyla da bilinir','python']],
- R:[['Radyo dalgalarıyla hedef tespit eden sistem','radar'],['Bir sayıyı ifade eden işaret','rakam'],['Otomatik görev yapan makine','robot']],
- S:[['Yaşam için gerekli saydam sıvı','su'],['Zamanı gösteren araç','saat'],['Güneş sisteminin halkalı gezegeni','satürn']],
- Ş:[['Tatlıların temel maddesi','şeker'],['Bir kentin büyük yerleşim alanı','şehir'],['Yağmurdan korunmak için açılan araç','şemsiye']],
- T:[['Uzak gök cisimlerini gözlemleyen araç','teleskop'],['Bitkilerin büyüdüğü zemin','toprak'],['Uzak kişilerle sesli iletişim kurmaya yarayan cihaz','telefon']],
- U:[['Havada yolcu taşıyan araç','uçak'],['Dünya atmosferinin ötesi','uzay'],['Bir müzik aleti, telli ve küçük','ukulele']],
- Ü:[['Üç kenarlı geometrik şekil','üçgen'],['Asmadan elde edilen meyve','üzüm'],['Yükseköğretim kurumu','üniversite']],
- V:[['Elektrik geriliminin birimi','volt'],['Altı kişilik takımlarla file üzerinden oynanan spor','voleybol'],['Trenin yolcu taşıyan bölümü','vagon']],
- Y:[['Güneş gibi ışık saçan gök cismi','yıldız'],['Ağaçların yeşil bölümü','yaprak'],['Bir yılın en sıcak mevsimi','yaz']],
- Z:[['Zeytin ağacının meyvesi','zeytin'],['Yeşil renkli değerli taş','zümrüt'],['Uzun boyunlu Afrika hayvanı','zürafa']]
-};
-
-const words='KALEM BALIK KİTAP ÇİÇEK GÜNEŞ DENİZ TOPRAK KÖPRÜ KEDİM KABAK KAVUN KİRAZ ARMUT LİMON ÇORBA EKMEK KÖMÜR KUMRU MARTI KARTAL BULUT YAĞIŞ RÜZGÂR YILDIZ BAHÇE ORMAN ÇINAR KAYIK GEMİM KAPAK KUTUP KANAT KANUN KEMAN DAVUL PİYON KULEM KÖPEK TAVUK HOROZ KARGA SİNEK BÖCEK KÜREK ÇATAL BIÇAK TABAK BARDAK TENCERE ÇANTA CEKET GÖMLEK ETEKÇ ŞAPKA YATAK DOLAP KOLTUK PERDE HALAT KİLİT ANAHTAR ÇİZGİ NOKTA SAYFA ROMAN MASAL ŞİİRİ SESLİ RENKLİ BEYAZ SİYAH YEŞİL MAVİM PEMBE TURUNÇ MORUM KIRMIZI SARIŞ ZAMAN SABAH AKŞAM GECEK BAHAR YAZIM KIŞIM NİSAN MAYIS EKİMİ OCAKÇ ŞUBAT MARTI KASIM ARALIK KASAP FIRIN PAZAR ÇARŞI SOKAK CADDE MEYDAN ŞEHİR KÖYÜM ÜLKEY DÜNYA UZAYI ATLAS PUSAT RADAR ROBOT MOTOR KABLO DİRENÇ AKIMI VOLTA SİNYAL DEVRE PİLİM KODLU VERİM BİLGİ EKRAN FAREM TUŞLU KARTI SİSTEM'.split(' ').filter(w=>w.length===5&&!/[Â]/.test(w));
-const validWords=[...new Set(words.filter(w=>!['KEDİM','GEMİM','KULEM','ETEKÇ','ŞİİRİ','MAVİM','MORUM','SARIŞ','GECEK','YAZIM','KIŞIM','EKİMİ','OCAKÇ','KÖYÜM','ÜLKEY','UZAYI','AKIMI','VOLTA','PİLİM','FAREM','KARTI','PUSAT'].includes(w)))];
-
+import {bank,solutions,dictionary} from './pool.js?v=4.4';
+const allowed=new Set(dictionary);
 function feedback(g,a){const out=Array(5).fill('x'),left=a.split('');for(let i=0;i<5;i++)if(g[i]===a[i]){out[i]='g';left[i]=null}for(let i=0;i<5;i++)if(out[i]!=='g'){const j=left.indexOf(g[i]);if(j>=0){out[i]='y';left[j]=null}}return out}
-
 const norm=s=>String(s??'').trim().toLocaleUpperCase('tr-TR').normalize('NFC').replace(/\s+/g,' ');
 const day=()=>new Date(Date.now()+10800000).toISOString().slice(0,10);
-function hash(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
-const questions=d=>Object.values(bank).map((b,i)=>b[hash(d+':'+i)%b.length]);
-const answer=d=>validWords[hash(d)%validWords.length];
-async function req(action,extra={}){const d=day(),key='klovery-local-v41-'+game;let s;try{s=JSON.parse(localStorage.getItem(key)||'null')}catch(e){throw Error('Tarayıcı depolaması kullanılamıyor.')}if(s?.day!==d)s=null;if(!s){if(action==='status')return null;if(action!=='start')throw Error('Yeni gün başladı. Oyunu yeniden aç.');s={day:d,started:Date.now(),finished:false,correct:0,attempts:0,marks:Array(26).fill(''),guesses:[]};}if(!s.finished){let finish=game==='parolla'&&Date.now()-s.started>=300000;if(!finish&&action==='guess'){const v=norm(extra.value);if(game==='parolla'){const i=extra.index;if(!Number.isInteger(i)||i<0||i>=26||s.marks[i])throw Error('Geçersiz soru');const ok=v===norm(questions(d)[i][1]);s.marks[i]=ok?'g':'x';s.correct+=Number(ok);finish=s.marks.every(Boolean)}else{if(!/^[ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ]{5}$/.test(v))throw Error('Beş Türkçe harf gir.');const colors=feedback(v,answer(d));s.guesses.push({word:v,colors});s.attempts++;s.correct=Number(colors.every(x=>x==='g'));finish=!!s.correct||s.attempts>=6;}}if(finish){s.finished=true;if(game==='wordle')s.solution=answer(d)}}try{localStorage.setItem(key,JSON.stringify(s))}catch(e){throw Error('Günlük hakkı saklamak için tarayıcı depolamasına izin ver.')}return {...s,questions:questions(d).map(q=>q[0]),remaining:Math.max(0,300000-(Date.now()-s.started))}}
-
-const root=document.querySelector('#content'),letters='ABCÇDEFGHIKLMNOÖPRSŞTUÜVYZ'.split('');let game,state,idx=0,timer,busy=false,deadline=0;const $=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n};const button=(text,fn)=>{const b=$('button',text,'button primary');b.onclick=fn;return b};
+const dayIndex=d=>Math.floor(Date.parse(d+'T00:00:00Z')/86400000);
+const root=document.querySelector('#content'),letters='ABCÇDEFGHIKLMNOÖPRSŞTUÜVYZ'.split('');let mode,game,state,timer,handleKey;const $=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n};const button=(text,fn)=>{const b=$('button',text,'button primary');b.onclick=fn;return b};
 const nav=document.querySelector('#mobile-nav'),toggle=document.querySelector('#menu-toggle');toggle.onclick=()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open))};document.querySelector('#year').textContent=new Date().getFullYear();document.querySelectorAll('[data-page=daily]').forEach(a=>a.classList.add('active'));
-function ring(marks=[],active=-1){const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 320 320');svg.classList.add('ring');letters.forEach((l,i)=>{const x=160+135*Math.sin(i*2*Math.PI/26),y=160-135*Math.cos(i*2*Math.PI/26);const c=document.createElementNS(ns,'circle');for(const [k,v] of Object.entries({cx:x,cy:y,r:14,fill:marks[i]==='g'?'#397a4c':marks[i]==='x'?'#9e354f':i===active?'#ad72f1':'#54357d'}))c.setAttribute(k,v);const t=document.createElementNS(ns,'text');for(const [k,v] of Object.entries({x,y:y+4,fill:'white','font-size':12,'text-anchor':'middle'}))t.setAttribute(k,v);t.textContent=l;svg.append(c,t)});const t=document.createElementNS(ns,'text');t.setAttribute('x',160);t.setAttribute('y',160);t.setAttribute('text-anchor','middle');t.setAttribute('fill','white');t.setAttribute('font-size',24);t.setAttribute('class','clock');t.textContent='05:00';svg.append(t);return svg}
+function ring(marks=[],active=-1){const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 320 320');svg.classList.add('ring');letters.forEach((l,i)=>{const x=160+135*Math.sin(i*2*Math.PI/26),y=160-135*Math.cos(i*2*Math.PI/26);const c=document.createElementNS(ns,'circle');for(const [k,v] of Object.entries({cx:x,cy:y,r:14,fill:marks[i]==='g'?'#397a4c':marks[i]==='x'?'#9e354f':i===active?'#ad72f1':marks[i]==='p'?'#89622b':'#54357d'}))c.setAttribute(k,v);const t=document.createElementNS(ns,'text');for(const [k,v] of Object.entries({x,y:y+4,fill:'white','font-size':12,'text-anchor':'middle'}))t.setAttribute(k,v);t.textContent=l;svg.append(c,t)});const t=document.createElementNS(ns,'text');t.setAttribute('x',160);t.setAttribute('y',160);t.setAttribute('text-anchor','middle');t.setAttribute('fill','white');t.setAttribute('font-size',24);t.setAttribute('class','clock');t.textContent='05:00';svg.append(t);return svg}
 function tiles(guesses=[]){const grid=$('div','','tiles');for(let i=0;i<6;i++)for(let j=0;j<5;j++)grid.append($('div',guesses[i]?.word[j]||'',`tile ${guesses[i]?.colors[j]||''}`));return grid}
 function board(title){const c=$('section','','daily-card');c.append($('h2',title));return c}
-function home(){clearInterval(timer);root.replaceChildren();root.append($('p','Her gün yeni bir meydan okuma! Hesap, isim veya çevrimiçi skor kaydı gerekmez.','muted'));const grid=$('div','','daily-grid');for(const g of ['parolla','wordle']){const c=board(g==='parolla'?'Parolla':'Wordle');c.append(g==='parolla'?ring():tiles([{word:'KALEM',colors:['g','x','y','x','x']}]),$('p',g==='parolla'?'26 soru · 5 dakika':'5 harf · 6 tahmin'),button('Oyna',()=>openGame(g)));grid.append(c)}root.append(grid,$('p','Her oyun günde bir kez oynanabilir. İlerleme yalnızca bu tarayıcıda tutulur; ortak sıralama yoktur.','notice'))}
-async function openGame(g){game=g;idx=0;root.replaceChildren(button('← Günlük oyunlar',home));const panel=board(g==='parolla'?'Parolla':'Wordle');root.append(panel);try{state=await req('status');if(state){deadline=Date.now()+state.remaining;render();return}panel.append($('p','Günün oyununa hazır mısın?'),button('Başla',async()=>{try{state=await req('start');deadline=Date.now()+state.remaining;render()}catch(e){panel.append($('p',e.message,'notice'))}}))}catch(e){panel.append($('p',e.message,'notice'))}}
-function render(){clearInterval(timer);root.replaceChildren(button('← Günlük oyunlar',home));const p=board(game==='parolla'?'Parolla':'Wordle');p.classList.add('game-panel');root.append(p);if(state.finished){p.append($('h2','Bugünkü hakkın tamamlandı'),$('p',game==='parolla'?`${state.correct}/26 doğru`:`${state.correct?'Tebrikler!':'Kelime: '+state.solution} · ${state.attempts}/6 tahmin`),button('Günlük oyunlara dön',home));if(game==='wordle')p.append(tiles(state.guesses));else p.append(ring(state.marks));return}const msg=$('p','','notice');const input=$('input');input.autocomplete='off';input.placeholder=game==='parolla'?'Cevabını yaz':'5 harfli kelime';if(game==='wordle')input.maxLength=5;
- const submit=async()=>{if(busy||!input.value.trim())return;busy=true;try{state=await req('guess',{value:input.value,index:idx});deadline=Date.now()+state.remaining;if(game==='parolla')next();render()}catch(e){msg.textContent=e.message}finally{busy=false}};input.onkeydown=e=>{if(e.key==='Enter')submit()};if(game==='parolla'){if(state.marks[idx])next();const r=ring(state.marks,idx);p.append(r,$('p',`${state.correct}/26 doğru`),$('h3',`${letters[idx]} harfiyle başlayan`),$('p',state.questions[idx]),input,button('Cevapla',submit),button('Pas',()=>{if(!busy){next();render()}}),msg);const tick=async()=>{const sec=Math.max(0,Math.ceil((deadline-Date.now())/1000));r.querySelector('.clock').textContent=`${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`;if(!sec&&!busy){clearInterval(timer);busy=true;try{state=await req('status');render()}catch(e){msg.textContent='Oyun durumu okunamadı. Yeniden aç.'}finally{busy=false}}};timer=setInterval(tick,250);tick()}else{p.append(tiles(state.guesses),input);const keys=$('div','','keyboard');for(const l of 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ'){keys.append(button(l,()=>{if(input.value.length<5)input.value+=l}))}keys.append(button('⌫',()=>input.value=input.value.slice(0,-1)));p.append(keys,button('Tahmin et',submit),msg)}input.focus()}
-function next(){for(let j=1;j<=26;j++){const k=(idx+j)%26;if(!state.marks[k]){idx=k;return}}}
+const games={parolla:'Parolla',wordle:'Wordle'}, modes={daily:'Günlük',random:'Rastgele'};
+const historyKey='klovery-history-v42';
+const key=(g=game,m=mode)=>'klovery-'+(m==='daily'?'local':'random')+'-v44-'+g;
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+const history=()=>read(historyKey)||[];
+const soundOn=()=>{try{return localStorage.getItem('klovery-sound')!=='off'}catch{return false}};
+const label=s=>s.game==='parolla'?s.correct+'/26':s.correct?s.attempts+'/6':'X/6';
+const time=n=>[Math.floor(n/60),n%60].map(x=>String(x).padStart(2,'0')).join(':');
+const left=s=>Math.max(0,Math.ceil((s.started+300000-Date.now())/1000));
+const clean=v=>norm(v).replaceAll('Â','A').replaceAll('Î','İ').replaceAll('Û','U');
+const answerKey=v=>clean(v).replaceAll(' ','');
+const isLetter=v=>/^[ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ]$/.test(v);
+const done=x=>x==='g'||x==='x';
+let audio;
+function beep(t){
+ if(!soundOn())return;
+ try{
+  audio??=new AudioContext();audio.resume();
+  const osc=audio.createOscillator(),gain=audio.createGain();
+  osc.frequency.value={g:730,x:200,tick:500,start:420}[t];
+  gain.gain.value=t==='tick'?.024:.065;
+  gain.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.14);
+  osc.connect(gain).connect(audio.destination);osc.start();osc.stop(audio.currentTime+.15);
+ }catch{}
+}
+function soundButton(){
+ const b=button('',()=>{try{localStorage.setItem('klovery-sound',soundOn()?'off':'on');refresh();beep('start')}catch{}});
+ b.className='button';function refresh(){b.textContent=soundOn()?'Sesi kapat':'Sesi aç';b.setAttribute('aria-pressed',soundOn())}
+ refresh();return b;
+}
+function save(s=state){
+ if(!write(key(s.game,s.mode),s)){clearInterval(timer);handleKey=null;root.replaceChildren($('p','Oyunu kaydetmek için tarayıcı depolamasına izin ver.','notice'));return false}
+ if(s.finished){
+  const h=history(),{game,mode,date,correct,attempts,id}=s;
+  if(!h.some(x=>x.id===id))write(historyKey,[...h,{game,mode,date,correct,attempts,id}]);
+ }
+ return true;
+}
+function expired(s){
+ if(!s||s.finished)return false;
+ if((s.game==='parolla'&&!left(s))||(s.mode==='daily'&&s.date!==day())){
+  s.finished=true;save(s);return true;
+ }
+ return false;
+}
+function current(g,m){
+ const s=read(key(g,m));expired(s);
+ if(s&&(m==='random'||s.date===day()))return s;
+}
+function locked(g){
+ return history().some(x=>x.mode==='daily'&&x.game===g&&x.date===day())||
+ read('klovery-local-v43-'+g)?.day===day()&&read('klovery-local-v43-'+g)?.finished;
+}
+function start(g,m,again=false){
+ game=g;mode=m;
+ const prior=current(g,m);
+ if(prior&&!again)state=prior;
+ else{
+  if(m==='daily'&&locked(g))return home();
+  const date=day(),i=dayIndex(date),random=m==='random';
+  const pick=(n,old)=>{
+   let k=i%n;
+   if(random){do{k=Math.floor(Math.random()*n)}while(k===i%n||k===old)}
+   return k;
+  };
+  state={game,mode,date,id:g+':'+(random?'random-'+Date.now()+'-'+Math.random():date),
+    started:Date.now(),finished:false,correct:0,attempts:0,draft:''};
+  if(g==='parolla')Object.assign(state,{marks:Array(26).fill(''),idx:0,responses:[],
+    picks:letters.map((l,j)=>pick(bank[l].length,prior?.picks[j]))});
+  else Object.assign(state,{guesses:[],target:pick(solutions.length,prior?.target)});
+  if(!save())return;
+ }
+ if(!state.finished)beep('start');
+ render();root.scrollIntoView({block:'start'});
+}
+function stats(){
+ const h=history(),p=board('Kişisel istatistikler'),grid=$('div','','stat-grid');
+ for(const [g,title] of Object.entries(games))for(const [m,caption] of Object.entries(modes)){
+  const rows=h.filter(x=>x.game===g&&x.mode===m),count=rows.length;
+  const wins=rows.filter(x=>x.correct===(g==='parolla'?26:1)).length;
+  const dates=new Set(rows.map(x=>dayIndex(x.date)));
+  let streak=0,d=dayIndex(day()),best=0,run=0,last;
+  if(!dates.has(d))d--;
+  while(dates.has(d--))streak++;
+  for(const n of [...dates].sort((a,b)=>a-b)){run=last===n-1?run+1:1;best=Math.max(run,best);last=n}
+  const box=$('div','','stat');
+  box.append($('strong',title+' · '+caption),$('p',count+' oyun · '+wins+(g==='parolla'?' tam puan':' galibiyet')));
+  if(count)box.append($('p',g==='parolla'?'En iyi '+Math.max(...rows.map(x=>x.correct))+'/26':'Başarı %'+Math.round(100*wins/count)));
+  if(m==='daily')box.append($('small','Seri '+streak+' gün · Rekor '+best+' gün'));
+  if(wins)box.append($('div','★ İlk galibiyet','badge'));
+  if(rows.some(x=>g==='parolla'?x.correct===26:x.correct&&x.attempts===1))box.append($('div',g==='parolla'?'★ Kusursuz tur':'★ İlk tahminde','badge'));
+  if(best>=7&&m==='daily')box.append($('div','★ 7 günlük seri','badge'));
+  grid.append(box);
+ }
+ const details=$('details');details.append($('summary','Oyun geçmişi'));
+ if(!h.length)details.append($('p','Tamamladığın oyunları burada göreceksin.'));
+ for(const x of h.slice(-50).reverse())details.append($('p',[x.date,games[x.game],modes[x.mode],label(x)].join(' · ')));
+ p.append(grid,details);return p;
+}
+function home(){
+ clearInterval(timer);handleKey=null;state=null;
+ const date=day(),bar=$('div','','game-bar'),cd=$('span','','notice');bar.append(cd,soundButton());
+ const grid=$('div','','daily-grid'),active=[];
+ for(const [g,name] of Object.entries(games)){
+  const c=board(name),p=g==='parolla',daily=current(g,'daily'),random=current(g,'random');
+  const demo=p?ring():tiles([{word:'KALEM',colors:['g','x','y','x','x']},{word:'KİTAP',colors:['g','g','g','g','g']}]);
+  demo.classList.add('demo');demo.setAttribute('aria-hidden','true');
+  c.append($('p',p?'26 soru · 5 dakika':'5 harf · 6 tahmin','muted'),demo);
+  const actions=$('div','','actions');
+  const a=button(daily?daily.finished?'Bugünün sonucu':'Günlüğe devam':locked(g)?'Bugün oynandı':'Günlük oyun',()=>start(g,'daily'));
+  a.disabled=!daily&&locked(g);
+  const r=button(random&&!random.finished?'Rastgeleye devam':'Rastgele oyun',()=>start(g,'random',!!random?.finished));
+  r.className='button';actions.append(a,r);c.append(actions);
+  for(const s of [daily,random])if(s&&!s.finished&&p){
+   const text=$('small','','notice');c.append(text);active.push([s,text]);
+  }
+  const help=$('details');help.append($('summary','Nasıl oynanır?'),$('p',p?
+   'Her harf için ipucunu oku ve o harfle başlayan cevabı yaz. Pas geçtiğin sorulara geri dönersin. Süre sayfadan ayrılsan da işler.':
+   'Beş harfli Türkçe kelimeyi bul. Yeşil doğru konumu, sarı başka bir konumu, gri ise eşleşmeyen harfi gösterir. Geçersiz kelimeler hakkını azaltmaz.'));
+  c.append(help);grid.append(c);
+ }
+ const link=$('a','Soru ve sözlük kaynakları');link.href='kaynaklar.txt';
+ root.replaceChildren(bar,grid,$('p','Her oyun için günde bir hak var. Rastgele mod sınırsız. İlerleme ve sonuçlar yalnızca bu tarayıcıda saklanır.','muted'),stats(),link);
+ function tick(){
+  if(day()!==date||active.some(([s])=>!left(s)))return home();
+  const n=86400-Math.floor((Date.now()+10800000)%86400000/1000);
+  cd.textContent='Türkiye saatiyle yenilenmeye '+String(Math.floor(n/3600)).padStart(2,'0')+':'+time(n%3600);
+  for(const [s,t] of active)t.textContent=modes[s.mode]+' · '+time(left(s))+' kaldı';
+ }
+ timer=setInterval(tick,1000);tick();
+}
+function question(i){return bank[letters[i]][state.picks[i]]}
+function result(p){
+ const s=state,isP=game==='parolla',win=isP?s.correct===26:!!s.correct;
+ p.append($('h3',win?'Tebrikler!':mode==='daily'?'Günlük oyun tamamlandı':'Tur tamamlandı'));
+ if(isP){
+  p.append($('p',s.correct+' doğru · '+s.marks.filter(x=>x==='x').length+' yanlış · '+s.marks.filter(x=>!done(x)).length+' boş','notice'));
+  const dial=ring(s.marks);dial.querySelector('.clock').textContent=label(s);p.append(dial);
+ }else p.append($('p','Kelime '+solutions[s.target]+' · '+s.attempts+'/6 tahmin','notice'),tiles(s.guesses));
+ const share=$('a','WhatsApp’ta paylaş','button');
+ const text=games[game]+' · '+modes[mode]+' · '+s.date+' · '+label(s)+'\n'+(isP?'':s.guesses.map(row=>row.colors.map(k=>({g:'🟩',y:'🟨',x:'⬛'})[k]).join('')).join('\n')+'\n')+location.href.split('#')[0];
+ share.href='https://wa.me/?text='+encodeURIComponent(text);share.target='_blank';share.rel='noopener noreferrer';
+ p.append(share,button(mode==='random'?'Tekrar oyna':'Rastgele oyna',()=>start(game,'random',mode==='random'||current(game,'random')?.finished)));
+ if(isP&&!win){
+  const list=$('div','','answer-review');list.append($('h3','Yanlış ve boş cevaplar'));
+  s.marks.forEach((mark,i)=>{
+   if(done(mark)&&mark==='g')return;
+   const [q,a]=question(i),row=$('p');row.append($('strong',letters[i]+' · '+q),$('span','Cevabın · '+(s.responses[i]||'Boş')), $('b','Doğru cevap · '+norm(a)));list.append(row);
+  });p.append(list);
+ }
+}
+function render(){
+ clearInterval(timer);handleKey=null;
+ const s=state,p=board(games[game]+' · '+modes[mode]),bar=$('div','','game-bar');
+ bar.append(button('← Günlük oyunlar',home),soundButton());p.classList.add('game-panel');
+ root.replaceChildren(bar,p);
+ if(s.finished)return result(p);
+ const msg=$('div','','notice');msg.setAttribute('role','status');
+ function stale(){
+  if(s!==state)return true;
+  if(expired(s)){render();return true}
+  const stored=read(key());
+  if(stored?.id!==s.id||stored?.finished||stored?.attempts!==s.attempts){home();return true}
+  return false;
+ }
+ if(game==='parolla'){
+  const dial=ring(s.marks,s.idx),clock=dial.querySelector('.clock');
+  const [q,a,cat]=question(s.idx),input=$('input');
+  input.placeholder='Cevabını yaz';input.setAttribute('aria-label','Cevabın');input.autocomplete='off';input.spellcheck=false;input.maxLength=48;input.value=s.draft;
+  input.oninput=()=>{if(!stale()){s.draft=input.value;save()}};
+  const form=$('form'),submit=button('Cevapla',null),pass=button('Pas',()=>next(true));
+  pass.type='button';pass.className='button';submit.type='submit';form.onsubmit=e=>{e.preventDefault();next(false)};
+  form.append(input,submit,pass);
+  p.append(dial,$('div',s.correct+' doğru · '+(s.attempts-s.correct)+' yanlış · '+(26-s.attempts)+' kaldı','muted'),
+   $('p',letters[s.idx]+' · '+cat+' · '+answerKey(a).length+' harf','badge'),$('h3',q),form,msg);
+  msg.textContent=s.message||'';
+  function next(skip){
+   if(stale())return;
+   const i=s.idx,v=norm(input.value);
+   if(!skip&&!v){msg.textContent='Bir cevap yaz veya pas geç.';return}
+   if(skip){
+    if(s.attempts===25){msg.textContent='Son soru kaldı.';return}
+    s.marks[i]='p';s.message=letters[i]+' · Pas';
+   }else{
+    const ok=answerKey(v)===answerKey(a);s.marks[i]=ok?'g':'x';s.responses[i]=v;
+    s.correct+=Number(ok);s.attempts++;s.message=letters[i]+(ok?' · Doğru':' · Yanlış');beep(s.marks[i]);
+   }
+   s.draft='';s.finished=s.attempts===26;
+   if(!s.finished)do{s.idx=(s.idx+1)%26}while(done(s.marks[s.idx]));
+   if(save()){render();if(s.finished)root.scrollIntoView({block:'start'});else root.querySelector('input')?.focus({preventScroll:true})}
+  }
+  let prev;
+  const tick=()=>{
+   if(expired(s)){beep('x');render();return}
+   const n=left(s);if(prev===n)return;
+   clock.textContent=time(n);dial.classList.toggle('urgent',n<=30);
+   if(n<=30&&prev!=null)beep('tick');prev=n;
+  };
+  timer=setInterval(tick,250);tick();
+  if(matchMedia('(pointer:fine)').matches)input.focus({preventScroll:true});
+ }else{
+  const grid=tiles(s.guesses),kb=$('div','','keyboard'),best={},rank={x:1,y:2,g:3};
+  for(const {word,colors} of s.guesses)colors.forEach((c,i)=>{if((rank[best[word[i]]]||0)<rank[c])best[word[i]]=c});
+  const paint=()=>{for(let j=0;j<5;j++)grid.children[5*s.attempts+j].textContent=s.draft[j]||''};
+  function press(k){
+   if(stale())return;
+   msg.textContent='';
+   if(k==='Sil')s.draft=s.draft.slice(0,-1);
+   else if(k==='Dene'){
+    const word=s.draft;
+    if(word.length!==5){msg.textContent='Beş harf gir.';return}
+    if(!allowed.has(word)){msg.textContent='Bu kelime sözlük listesinde yok. Hakkın eksilmedi.';return}
+    if(s.guesses.some(x=>x.word===word)){msg.textContent='Bu kelimeyi zaten denedin.';return}
+    const target=solutions[s.target],colors=feedback(word,target);
+    s.guesses.push({word,colors});s.attempts++;s.correct=Number(word===target);
+    s.finished=!!s.correct||s.attempts===6;s.draft='';beep(s.correct?'g':'x');
+    if(save())render();return;
+   }else if(isLetter(k)&&s.draft.length<5)s.draft+=k;
+   paint();save();
+  }
+  for(const keys of [[...'ERTYUIOPĞÜ'],[...'ASDFGHJKLŞİ'],['Dene',...'ZCVBNMÖÇ','Sil']]){
+   const row=$('div');
+   for(const k of keys){
+    const b=button(k,()=>press(k));b.onpointerdown=e=>e.preventDefault();b.className=best[k]||(k.length>1?'wide':'');
+    if(best[k])b.setAttribute('aria-label',k+' '+({g:'doğru yerde',y:'başka yerde',x:'yok'})[best[k]]);
+    row.append(b);
+   }kb.append(row);
+  }
+  handleKey=e=>{
+   if(e.metaKey||e.altKey||e.ctrlKey||e.isComposing)return;
+   const k=e.key==='Enter'?'Dene':e.key==='Backspace'?'Sil':norm(e.key);
+   if(k==='Dene'&&e.target.closest?.('button:focus-visible'))return;
+   if(isLetter(k)||k==='Dene'||k==='Sil'){e.preventDefault();press(k)}
+  };
+  p.append(grid,msg,kb,$('small','Yeşil · Doğru yerde     Sarı · Başka yerde     Gri · Eşleşmedi','muted'));
+  paint();timer=setInterval(()=>{if(expired(s))render()},1000);
+ }
+}
+document.addEventListener('keydown',e=>handleKey?.(e));
+window.addEventListener('storage',e=>{
+ if(!e.key||e.key.startsWith('klovery-local-v44-')||e.key.startsWith('klovery-random-v44-')){
+  if(!state)return home();
+  if(e.key===key()){const s=read(key());if(!s)return home();state=s;expired(s);render()}
+ }
+});
+window.addEventListener('pageshow',e=>{if(e.persisted)home()});
 home();
