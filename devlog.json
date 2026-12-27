@@ -68,28 +68,6 @@
       }
     },
     {
-      "title": "Escape Your Fear",
-      "status": "Aktif geliştirme aşamasında",
-      "platform": "PC",
-      "icon": "",
-      "screenshots": [],
-      "short_description": "Çok oyunculu asimetrik korku deneyimi. Görevleri tamamla, takımınla hayatta kal ve kaçış yolunu bul.",
-      "description": "Escape Your Fear, çok oyunculu asimetrik korku deneyimi sunmayı hedefleyen bir PC oyunudur. Oyuncular görevleri tamamlayarak kaçmaya çalışırken gerilim, takım koordinasyonu ve hayatta kalma kararları ön plana çıkar. Oyun; görev sistemi, kurtulma mekanikleri ve kendine özgü özel oynanış sistemleri üzerine inşa edilmektedir. Atmosfer, oynanış hissi ve tekrar oynanabilirlik üzerinde aktif olarak çalışılmaktadır. Proje için oyun içi görseller, karakterler, çevre tasarımları ve genel görsel kimlik konusunda destek verebilecek bir tasarımcıya ihtiyaç vardır.",
-      "button": "Yakında",
-      "url": "",
-      "distribution": {
-        "mode": "upcoming",
-        "price": null
-      },
-      "cover": "assets/escape.svg",
-      "en": {
-        "short_description": "Asymmetric multiplayer horror. Complete objectives, survive with your team and find an escape route.",
-        "description": "An asymmetric multiplayer PC horror game focused on objectives, escape mechanics, tension, teamwork and survival decisions. Atmosphere, gameplay feel and replayability are in active development. The project is seeking a designer for in-game visuals, characters, environments and visual identity.",
-        "status": "In active development",
-        "button": "Yakında"
-      }
-    },
-    {
       "title": "Dino Zones",
       "status": "Aktif geliştirme aşamasında",
       "platform": "PC",
@@ -112,47 +90,32 @@
       }
     },
     {
-      "title": "Smyrna",
-      "status": "Aktif geliştirme aşamasında",
-      "platform": "PC",
+      "title": "Last Cart",
+      "status": "Geliştirmenin son aşamasında",
+      "platform": "PC · Steam",
       "icon": "",
       "screenshots": [],
-      "short_description": "İzmir sokaklarında geçen bir şehir oyunu.",
-      "description": "Smyrna’da İzmir’i sokakları, kavşakları ve şehir içi trafiğiyle oyun dünyasına taşıyoruz. Godot’ta yol ağını ve araçların kavşaklardaki hareketlerini geliştiriyoruz.",
-      "button": "Yakında",
-      "url": "",
+      "short_description": "Alışveriş arabanı özelleştir, zorlu yolları aş ve yolculuğunu tamamla. Yakında Steam’de.",
+      "description": "Last Cart, alışveriş arabasıyla zorlu bir yolculuğa çıktığın eğlenceli bir macera oyunudur. Yolda parçalar ve eşyalar topla, arabanı özelleştir, engelleri aş ve karşılaştığın bulmacaları çözerek hedefine ulaşmaya çalış. Değişen hava koşulları ve beklenmedik olaylar yolculuğuna çeşitlilik katar. Oyun geliştirme sürecinin son aşamasında ve PC için Steam üzerinden yayınlanacak.",
       "distribution": {
         "mode": "upcoming",
         "price": null
       },
-      "cover": "assets/smyrna.svg",
-      "en": {
-        "short_description": "A city game set in the streets of İzmir.",
-        "description": "Smyrna brings İzmir’s streets, junctions and urban traffic into a game world. Road networks and vehicle movement through junctions are being developed in Godot.",
-        "status": "In active development",
-        "button": "Yakında"
-      }
-    },
-    {
-      "title": "The Rise of Ephesus",
-      "status": "Aktif geliştirme aşamasında",
-      "platform": "PC",
-      "icon": "",
-      "screenshots": [],
-      "short_description": "Efes Antik Kenti’nde geçen bir PC oyunu.",
-      "description": "The Rise of Ephesus’ta oyuncuları Efes Antik Kenti’ne götürüyoruz. Oyun geliştirme aşamasında. Oynanış ayrıntılarını ve ilk görüntüleri ilerleyen dönemde bu sayfada paylaşacağız.",
-      "button": "Yakında",
-      "url": "",
-      "distribution": {
-        "mode": "upcoming",
-        "price": null
+      "title_cover": true,
+      "release_label": "Yakında Steam’de",
+      "community": {
+        "url": "https://discord.gg/pyguYtxg7",
+        "label": "Discord Topluluğuna Katıl"
       },
-      "cover": "assets/ephesus.svg",
       "en": {
-        "short_description": "A PC game set in the ancient city of Ephesus.",
-        "description": "The Rise of Ephesus takes players to the ancient city of Ephesus. The game is in development; gameplay details and initial images will be shared later.",
-        "status": "In active development",
-        "button": "Yakında"
+        "status": "In the final stages of development",
+        "short_description": "Customize your shopping cart, navigate challenging roads and complete your journey. Coming soon to Steam.",
+        "description": "Last Cart is a lighthearted adventure game that takes you on a challenging journey aboard a shopping cart. Collect parts and items, customize your cart, overcome obstacles and solve puzzles along the way to reach your destination. Changing weather and unexpected events add variety to the journey. The game is in the final stages of development and will be released for PC on Steam.",
+        "release_label": "Coming soon to Steam",
+        "community": {
+          "url": "https://discord.gg/pyguYtxg7",
+          "label": "Join the Discord Community"
+        }
       }
     }
   ],

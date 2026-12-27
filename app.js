@@ -4,12 +4,13 @@ let englishMode=false;
 try {englishMode=localStorage.getItem("klovery-language")==="en"}catch{}
 let reactionsFailed=false;
 if (/\/(oyunlar|projeler)\.html$/.test(location.pathname)) {
-  import("./reactions.js?v=4.4").catch(()=>{
+  import("./reactions.js?v=5").catch(()=>{
     reactionsFailed=true;
     document.querySelectorAll(".reaction-message").forEach(m=>m.textContent="Tepkiler şu anda kullanılamıyor.");
   });
 }
-const DATA_URL = "https://raw.githubusercontent.com/klovery35/melih-devhub-data/refs/heads/main/devlog.json";
+// The site catalog is versioned with the site. External asset and release URLs are preserved.
+const DATA_URL = "devlog.json?v=5";
 
 const pageTitle = document.querySelector("#page-title");
 const pageSubtitle = document.querySelector("#page-subtitle");
@@ -86,7 +87,14 @@ function placeholderIcon(sizeClass = "project-icon") {
 }
 
 function projectIcon(project, className) {
-  if (!project.icon) return placeholderIcon(className);
+  if (!project.icon) {
+    const placeholder=placeholderIcon(className);
+    if(project.title_cover) {
+      placeholder.replaceChildren(el("span",{className:"cart-mark"}));
+      placeholder.setAttribute("aria-hidden","true");
+    }
+    return placeholder;
+  }
   const image = el("img", { className, src: project.icon, alt: `${project.title || "Proje"} ikonu` });
   image.addEventListener("error", () => image.replaceWith(placeholderIcon(className)), { once: true });
   return image;
@@ -136,6 +144,24 @@ function gallery(sources,start,label) {
   modal.onclick=e=>{if(e.target===modal)modal.close();};
   document.body.append(modal);change(0);modal.showModal();
 }
+function gameCover(project) {
+  if (project.cover) return el("img",{className:"game-cover",src:project.cover,alt:project.title+" — konsept kapak"});
+  if (project.title_cover) {
+    const cover=el("div",{className:"game-cover title-cover"},[
+      el("span",{className:"cart-mark"}),
+      el("span",{className:"title-cover-name",text:project.title})
+    ]);
+    cover.setAttribute("aria-hidden","true");
+    return cover;
+  }
+  return null;
+}
+
+function communityButton(project) {
+  if (!safeWebUrl(project.community?.url)) return null;
+  return externalButton(project.community.label,project.community.url,true);
+}
+
 function renderProjects() {
   setHeading("projects");
 
@@ -157,10 +183,11 @@ function renderProjects() {
 
     const detail = el("a", { className: "button", text: "Detayları Gör", href: `oyunlar.html#project/${slugify(project.title)}` });
     const open = project.url ? externalButton(project.button,project.url,true) : null;
-    const actions = el("div", { className: "card-actions" }, [detail, open]);
+    const actions = el("div", { className: "card-actions" }, [detail, open, communityButton(project)]);
     const feature=project.distribution?.mode==="free";
     const panel=el("article",{className:"project-card"+(feature?" featured":"")},[top,description,actions]);
-    if(project.cover) panel.prepend(el("img",{className:"game-cover",src:project.cover,alt:project.title+" — konsept kapak"}));
+    const coverArt=gameCover(project);
+    if(coverArt) panel.prepend(coverArt);
     if(feature) {
       const cover=el("img",{className:"cover",src:project.screenshots[0],alt:"Space Scientist oyun ekranı"});
       panel.prepend(cover);
@@ -193,7 +220,8 @@ function renderProjectDetail(slug) {
   ]);
   const hero = el("div", { className: "detail-hero" }, [info, projectIcon(project, "detail-icon")]);
   const card = el("article", { className: "detail-card" }, [hero]);
-  if(project.cover) card.append(el("img",{className:"game-cover",src:project.cover,alt:project.title+" — konsept kapak"}));
+  const coverArt=gameCover(project);
+  if(coverArt) card.append(coverArt);
   card.append(el("p", { className: "detail-description", text: project.description || project.short_description || "" }));
 
   if(project.distribution?.mode==="free"){
@@ -219,6 +247,13 @@ function renderProjectDetail(slug) {
     card.append(shots);
   }
 
+  const community=communityButton(project);
+  if (community) {
+    card.append(el("section",{className:"install community-panel"},[
+      el("strong",{text:project.release_label || project.platform}),
+      community
+    ]));
+  }
   const actions = el("div", { className: "detail-actions" });
   if (project.url && !project.distribution) actions.append(externalButton(project.button || "Sayfayı Aç", project.url, true));
   actions.append(el("a", { className: "button", text: "← Oyunlara Geri Dön", href: "oyunlar.html" }));
@@ -574,7 +609,6 @@ async function loadData() {
     const timeout=setTimeout(()=>controller.abort(),4000);
     let data;
     try{data=await getData(DATA_URL,controller.signal)}
-    catch{data=await getData("devlog.json")}
     finally{clearTimeout(timeout)}
     appData = {
       projects: Array.isArray(data.projects) ? data.projects.map(p=>englishMode?{...p,...p.en}:p) : [],
