@@ -4,13 +4,13 @@ let englishMode=false;
 try {englishMode=localStorage.getItem("klovery-language")==="en"}catch{}
 let reactionsFailed=false;
 if (/\/(oyunlar|projeler)\.html$/.test(location.pathname)) {
-  import("./reactions.js?v=5").catch(()=>{
+  import("./reactions.js?v=6").catch(()=>{
     reactionsFailed=true;
     document.querySelectorAll(".reaction-message").forEach(m=>m.textContent="Tepkiler şu anda kullanılamıyor.");
   });
 }
 // The site catalog is versioned with the site. External asset and release URLs are preserved.
-const DATA_URL = "devlog.json?v=5";
+const DATA_URL = "devlog.json?v=6";
 
 const pageTitle = document.querySelector("#page-title");
 const pageSubtitle = document.querySelector("#page-subtitle");
@@ -121,12 +121,25 @@ function gameInfo(game) {
 }
 async function countDownloads(game,holder) {
   const d=game.distribution;
+  const legacy=Number.isSafeInteger(d.legacy_downloads) && d.legacy_downloads>=0 ? d.legacy_downloads : 0;
+  const format=n=>n.toLocaleString(englishMode?"en":"tr-TR");
+  const text=(n,partial)=>englishMode
+    ? (partial?"At least ":"")+format(n)+" downloads · this version"
+    : (partial?"En az ":"")+format(n)+" indirme · bu sürüm";
+  // The old release count is recorded in the catalog at migration.
+  // The new release's native counter starts at zero, so the sum preserves the historical total.
+  const counter=el("small",{text:text(legacy,true)});
+  holder.append(counter);
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),5000);
   try {
-    const res=await fetch("https://api.github.com/repos/klovery35/melih-devhub-data/releases/tags/"+encodeURIComponent(d.tag));
+    const res=await fetch("https://api.github.com/repos/klovery35/melihcagridayi.github.io/releases/tags/"+encodeURIComponent(d.tag),{signal:controller.signal});
     if(!res.ok)return;
-    const asset=(await res.json()).assets.find(a=>a.name===d.asset);
-    if(Number.isInteger(asset?.download_count)) holder.append(el("small",{text:asset.download_count.toLocaleString(englishMode?"en":"tr-TR")+" indirme · bu sürüm"}));
-  } catch { /* Statistics are optional. */ }
+    const assets=(await res.json()).assets;
+    const asset=Array.isArray(assets)?assets.find(a=>a.name===d.asset):null;
+    if(Number.isSafeInteger(asset?.download_count) && asset.download_count>=0) counter.textContent=text(legacy+asset.download_count,false);
+  } catch { /* The historical minimum remains visible if GitHub is unavailable. */ }
+  finally{clearTimeout(timeout);}
 }
 function gallery(sources,start,label) {
   let pos=start;
@@ -531,7 +544,7 @@ function renderSchoolDetail(slug) {
       const link = el("a", { className: "button primary", href: url, text: "↓ " + (file.label || "Dosyayı İndir") });
       link.setAttribute("download", file.filename || "");
       link.addEventListener("click", async event => {
-        if (!file.filename) return;
+        if (!file.filename || new URL(url).origin === location.origin) return;
         event.preventDefault();
         try {
           const response = await fetch(url);

@@ -41,16 +41,16 @@
       "title": "Space Scientist",
       "status": "Yayında",
       "platform": "Windows · x64",
-      "icon": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/images/space_icon.png",
+      "icon": "images/space_icon.png",
       "screenshots": [
-        "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/images/space_1.png",
-        "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/images/space_2.png",
-        "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/images/space_3.png"
+        "images/space_1.png",
+        "images/space_2.png",
+        "images/space_3.png"
       ],
       "short_description": "Uzay temalı idle/clicker PC oyunu. Kaynak üret, sistemlerini geliştir ve bilimsel araştırmalarını büyüt.",
       "description": "Tıklayarak kaynak topla, üretimini otomatikleştir ve yeni teknolojilerin kilidini aç. Space Scientist’te hangi araştırmaya önce yatırım yapacağını seçerek uzay laboratuvarını büyütürsün.",
       "button": "↓ Windows için indir",
-      "url": "https://github.com/klovery35/melih-devhub-data/releases/download/space-scientist-v1.0.0/SpaceScientist_Setup.exe",
+      "url": "https://github.com/klovery35/melihcagridayi.github.io/releases/download/space-scientist-v1.0.0/SpaceScientist_Setup.exe",
       "distribution": {
         "mode": "free",
         "price": 0,
@@ -58,7 +58,8 @@
         "bytes": 49290231,
         "tag": "space-scientist-v1.0.0",
         "asset": "SpaceScientist_Setup.exe",
-        "sha256": "dae76b2c10ef80c312a32688f28ee9e708c4127bcc865ce58d3e9cc593c48246"
+        "sha256": "dae76b2c10ef80c312a32688f28ee9e708c4127bcc865ce58d3e9cc593c48246",
+        "legacy_downloads": 2
       },
       "en": {
         "short_description": "Space-themed idle/clicker PC game. Produce resources, upgrade systems and expand scientific research.",
@@ -127,7 +128,7 @@
       "symbol": "🧩",
       "short_description": "Gömülü sistemler dersi kapsamında geliştirilen uygulamalar, devre şemaları ve kaynak kodları. İncelemek istediğin projeyi seçebilirsin.",
       "description": "Raspberry Pi Pico tabanlı gömülü sistem uygulamalarının devre fotoğraflarını, Fritzing şemalarını ve kaynak kodlarını bir araya getiren proje arşivi.",
-      "image": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/images/rgb-led-circuit.jpg",
+      "image": "images/rgb-led-circuit.jpg",
       "subprojects": [
         {
           "id": "raspberry-pi-pico-rgb-led",
@@ -136,13 +137,13 @@
           "symbol": "💡",
           "short_description": "Raspberry Pi Pico, ADC ve PWM kullanarak potansiyometre konumuna göre kırmızı, yeşil ve mavi arasında geçiş yapan RGB LED uygulaması.",
           "description": "Raspberry Pi Pico kullanılarak geliştirilen bu projede, potansiyometre aracılığıyla RGB LED'in renk kontrolü gerçekleştirilmektedir. Potansiyometreden alınan analog sinyal, mikrodenetleyicinin ADC birimi tarafından okunarak dijital verilere dönüştürülür. Elde edilen değerlere göre PWM sinyalleri kullanılarak RGB LED'in renk kanalları kontrol edilir. Potansiyometrenin konumuna bağlı olarak kırmızı, yeşil ve mavi renkler arasında yumuşak geçişler sağlanır. Proje, MicroPython programlama dili kullanılarak geliştirilmiş olup analog veri okuma ve PWM tabanlı LED kontrolünün temel prensiplerini göstermektedir.",
-          "image": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/images/rgb-led-circuit.jpg",
+          "image": "images/rgb-led-circuit.jpg",
           "image_heading": "Gerçek Devre Fotoğrafı",
           "image_alt": "Raspberry Pi Pico, potansiyometre ve RGB LED breadboard uygulaması",
           "image_caption": "Breadboard üzerinde kurulan Raspberry Pi Pico ve RGB LED devresi.",
           "gallery": [
             {
-              "url": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/images/rgb-led-fritzing.png",
+              "url": "images/rgb-led-fritzing.png",
               "heading": "Fritzing Devre Şeması",
               "caption": "Raspberry Pi Pico ile potansiyometre ve ortak anot RGB LED bağlantıları."
             }
@@ -150,12 +151,12 @@
           "downloads": [
             {
               "label": "MicroPython Kaynak Kodu (.py)",
-              "url": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/files/rgb-led-micropython.py",
+              "url": "files/rgb-led-micropython.py",
               "filename": "rgb-led-micropython.py"
             },
             {
               "label": "Fritzing Devre Dosyası (.fzz)",
-              "url": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/files/rgb-led-fritzing.fzz",
+              "url": "files/rgb-led-fritzing.fzz",
               "filename": "rgb-led-fritzing.fzz"
             }
           ],
@@ -187,13 +188,13 @@
           "symbol": "🔢",
           "short_description": "İki buton ile 00–1F arasında ileri ve geri sayım yapan Raspberry Pi Pico uygulaması.",
           "description": "EEE 313 Gömülü Sistemlere Giriş dersi kapsamında geliştirilen uygulamanın amacı, ortak anot 7 segment göstergede hexadecimal sayıların iki buton ile kontrol edilmesidir. Her basış sayacı yalnızca bir kez artırır veya azaltır; butona basılı tutulduğunda sayım tekrarlanmaz.",
-          "image": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/images/hexadecimal-sayac-devre.jpg",
+          "image": "images/hexadecimal-sayac-devre.jpg",
           "image_heading": "Gerçek Devre Fotoğrafı",
           "image_alt": "Raspberry Pi Pico ve iki basamaklı 7 segment sayaç devresi",
           "image_caption": "Breadboard üzerinde kurulan 7 segment sayaç devresi.",
           "gallery": [
             {
-              "url": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/images/hexadecimal-sayac-fritzing.png",
+              "url": "images/hexadecimal-sayac-fritzing.png",
               "heading": "Fritzing Devre Şeması",
               "caption": "Raspberry Pi Pico, ortak anot 7 segment gösterge ve iki butonun bağlantıları."
             }
@@ -201,12 +202,12 @@
           "downloads": [
             {
               "label": "MicroPython Kaynak Kodu (.py)",
-              "url": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/files/hexadecimal-sayac.py",
+              "url": "files/hexadecimal-sayac.py",
               "filename": "hexadecimal-sayac.py"
             },
             {
               "label": "Fritzing Devre Dosyası (.fzz)",
-              "url": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/files/hexadecimal-sayac.fzz",
+              "url": "files/hexadecimal-sayac.fzz",
               "filename": "hexadecimal-sayac.fzz"
             }
           ],
@@ -246,13 +247,13 @@
           "symbol": "📚",
           "short_description": "Raspberry Pi Pico ile iki butondan ders veya mola modu seçilir. LCD ve LED’ler seçilen modu gösterir.",
           "description": "Melih Çağrı Dayı ve Roda Avşar tarafından EEE 313 dersi için geliştirilen bu uygulamada, 16×2 LCD’nin ilk satırında ekip üyelerinin adları, ikinci satırında ise seçilen modun mesajı yer alır.",
-          "image": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/images/ders-mola-devre.jpg",
+          "image": "images/ders-mola-devre.jpg",
           "image_heading": "Gerçek Devre Fotoğrafı",
           "image_alt": "Breadboard üzerindeki Pico ve LCD; ekranda Melih, Roda ve TAKE A BREAK yazıyor.",
           "image_caption": "Mola modunda LCD’nin ikinci satırında “TAKE A BREAK” mesajı görülüyor.",
           "gallery": [
             {
-              "url": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/images/ders-mola-fritzing.png",
+              "url": "images/ders-mola-fritzing.png",
               "heading": "Fritzing Devre Şeması",
               "caption": "Raspberry Pi Pico, LCD, butonlar ve LED’lerin bağlantıları."
             }
@@ -260,12 +261,12 @@
           "downloads": [
             {
               "label": "MicroPython Kaynak Kodu (.py)",
-              "url": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/files/ders-mola.py",
+              "url": "files/ders-mola.py",
               "filename": "ders-mola.py"
             },
             {
               "label": "Fritzing Devre Dosyası (.fzz)",
-              "url": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/files/ders-mola.fzz",
+              "url": "files/ders-mola.fzz",
               "filename": "ders-mola.fzz"
             }
           ],
@@ -296,13 +297,13 @@
           "symbol": "🌱",
           "short_description": "Raspberry Pi Pico, toprak nemini LCD’de gösterir. Toprak kuruduğunda kırmızı LED ve sesli uyarı sulama zamanını hatırlatır.",
           "description": "Roda Avşar ile EEE 313 dersi için geliştirdiğimiz bu sistemde, bitkinin sulama ihtiyacını tek bakışta görebilmek için nem sensörünü RGB LED ve 16×2 LCD ile birleştirdik.",
-          "image": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/images/toprak-nemi.jpg",
+          "image": "images/toprak-nemi.jpg",
           "image_heading": "Gerçek Devre Fotoğrafı",
           "image_alt": "Breadboard üzerinde Raspberry Pi Pico, LCD ve yanan yeşil LED",
           "image_caption": "Yeşil ışık, ölçümün nemli aralıkta olduğunu gösteriyor.",
           "gallery": [
             {
-              "url": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/images/toprak-nemi-fritzing.png",
+              "url": "images/toprak-nemi-fritzing.png",
               "heading": "Fritzing Devre Şeması",
               "caption": "Nem sensörü, LCD, RGB LED ve buzzer bağlantıları."
             }
@@ -310,12 +311,12 @@
           "downloads": [
             {
               "label": "MicroPython Kaynak Kodu (.py)",
-              "url": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/files/toprak-nemi.py",
+              "url": "files/toprak-nemi.py",
               "filename": "toprak-nemi.py"
             },
             {
               "label": "Fritzing Devre Dosyası (.fzz)",
-              "url": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/files/toprak-nemi.fzz",
+              "url": "files/toprak-nemi.fzz",
               "filename": "toprak-nemi.fzz"
             }
           ],
@@ -349,7 +350,7 @@
       "symbol": "🎚️",
       "short_description": "Ses sinyalinin seviyesini on kademeli görsel bir göstergeyle ifade etmeyi amaçlayan, işlemsel yükselteç temelli analog elektronik projesi.",
       "description": "VU metre, ses sinyalinin seviyesini görsel olarak takip etmeye yarayan bir ölçüm/gösterge sistemidir. Bu çalışma, op-amp tabanlı analog devre yaklaşımıyla ses sinyalinin genliğini farklı eşik seviyelerinde değerlendirerek 10 kademeli bir gösterge oluşturma fikrine odaklanır.",
-      "image": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/images/vu-metre-devre-semasi.png",
+      "image": "images/vu-metre-devre-semasi.png",
       "topics": [
         "İşlemsel yükselteçler",
         "Analog karşılaştırma",
@@ -383,7 +384,7 @@
       "symbol": "📡",
       "short_description": "1 GHz merkez frekansı hedefiyle geliştirilen, çift ridge yapılı horn anten tasarımı. Yeni geometri, simülasyon sonuçları ve ilk prototip yaklaşımı birlikte sunulmaktadır.",
       "description": "Bu çalışma, yaklaşık 1 GHz civarında çalışacak bir çift ridge horn antenin CST ortamında geliştirilmesine odaklanır. Tasarım sürecinde horn geometrisi, ridge yapısı, besleme yaklaşımı ve geri dönüş kaybı davranışı değerlendirilmiştir. Proje, yalnızca bir geometri denemesi olmaktan ziyade ölçü, besleme ve performans ilişkisini anlamaya dönük bir mühendislik geliştirme süreci olarak ele alınmıştır.",
-      "image": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/images/horn-anten-yeni-tasarim.webp",
+      "image": "images/horn-anten-yeni-tasarim.webp",
       "image_heading": "Yeni Ana Tasarım",
       "image_alt": "1 GHz horn radar anteninin güncel 3B tasarımı",
       "image_caption": "Projede kullanılan güncel horn anten tasarımının 3B görünümü.",
@@ -442,12 +443,12 @@
       ],
       "gallery": [
         {
-          "url": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/images/horn-anten-s11-sonucu.png",
+          "url": "images/horn-anten-s11-sonucu.png",
           "heading": "S11 / Return Loss Sonucu",
           "caption": "Güncel tasarım için elde edilen S-Parameters [Magnitude] grafiği."
         },
         {
-          "url": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/images/cift-kanatcikli-anten-tasarimi.png",
+          "url": "images/cift-kanatcikli-anten-tasarimi.png",
           "heading": "İlk Prototip Tasarımı",
           "caption": "Projede daha önce kullanılan ilk prototip / önceki tasarım yaklaşımı."
         }
@@ -455,7 +456,7 @@
       "downloads": [
         {
           "label": "CST Proje Dosyası (.cst)",
-          "url": "https://raw.githubusercontent.com/klovery35/melih-devhub-data/main/files/hornradar_v41.cst",
+          "url": "files/hornradar_v41.cst",
           "filename": "hornradar_v41.cst"
         }
       ],
